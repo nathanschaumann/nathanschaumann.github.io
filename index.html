@@ -54,14 +54,6 @@
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
   @media (max-width: 600px) { .wrap { padding: 32px 16px; } header { margin-bottom: 32px; } }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
-  #pw { border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: min(320px, 90vw); }
-  #pw::backdrop { background: rgba(0,0,0,.35); }
-  #pw label { display: block; font-weight: 600; margin-bottom: 8px; }
-  #pw input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
-  #pwe { color: #b3261e; font-size: 13px; margin: 8px 0 0; }
-  .pwb { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-  .pwb button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); cursor: pointer; }
-  .pwb button[type=submit] { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
@@ -103,8 +95,8 @@
     <section>
       <h2>Private</h2>
       <div class="grid">
-        <div class="card"><div class="media"><img src="/images/monkeyc-speaking.jpg" alt="" loading="lazy" style="object-position:51% 70%;transform-origin:51% 70%;scale:1.1"></div><div class="body"><h3>MonkeyC Speaking</h3><p>A speaking-practice app for language learners: pronounce, shadow, translate and read aloud, scored by speech recognition, with lessons that step up in difficulty.</p><a class="go locked" href="#" data-u="7+2+HFSA+wVSnEbyaoTHTPYZqw4UFE/21wgAanSBHnAzykSUHdwGL2f8FnXrF3FCLVc503UM6BFmIpySRaa2w4KUgcrrYbtKhgck7vDu" aria-label="Open MonkeyC Speaking (password required)">Open with password →</a></div></div>
-        <div class="card"><div class="media"><img src="/images/input-tracker.jpg" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>Input Tracker</h3><p>Logs every hour of language study across four languages. Paste a YouTube link and it pulls the speaking time and word count automatically, then charts test scores against hours studied. Sign-in required.</p><a class="go locked" href="#" data-u="sYJ7ycniPfabKoYPn7YbHbFDP2G1d9aI+t87NcZKA9GclBG4DsdDEcuY758M3X3jk3l3cIMX/MFlvzgtaTEn4BPw" aria-label="Open Input Tracker (password required)">Open with password →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/monkeyc-speaking.jpg" alt="" loading="lazy" style="object-position:51% 70%;transform-origin:51% 70%;scale:1.1"></div><div class="body"><h3>MonkeyC Speaking</h3><p>A speaking-practice app for language learners: pronounce, shadow, translate and read aloud, scored by speech recognition, with lessons that step up in difficulty.</p><a class="go" href="https://monkeyc-speaking-production.up.railway.app" target="_blank" rel="noopener" aria-label="Open MonkeyC Speaking">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/input-tracker.jpg" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>Input Tracker</h3><p>Logs every hour of language study across four languages. Paste a YouTube link and it pulls the speaking time and word count automatically, then charts test scores against hours studied. Sign-in required.</p><a class="go" href="https://nathanslanguagelearningapp.com" target="_blank" rel="noopener" aria-label="Open Input Tracker">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/name-that-fellow.jpg" alt="" loading="lazy" style="object-position:27% 33%;transform-origin:27% 33%;scale:1.1"></div><div class="body"><h3>Name That Fellow</h3><p>A face-to-name quiz for learning a group's names quickly, with a scoreboard and no login.</p><a class="go" href="https://web-production-d88d6.up.railway.app" target="_blank" rel="noopener" aria-label="Open Name That Fellow">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/language-proficiency-tests/og.png" alt="" loading="lazy"></div><div class="body"><h3>Language proficiency tests</h3><p>Listening, reading and speaking practice tests in Spanish, Portuguese and Russian that estimate your level before test day.</p><a class="go" href="/tests/" target="_blank" rel="noopener" aria-label="Open the language proficiency tests">Open →</a></div></div>
       </div>
@@ -113,16 +105,6 @@
 
   <footer>Built with Claude</footer>
 </div>
-<dialog id="pw"><form method="dialog" id="pwf"><label for="pwi">Password</label><input id="pwi" type="password" inputmode="numeric" autocomplete="off"><p id="pwe" hidden>Wrong password</p><div class="pwb"><button type="button" id="pwc">Cancel</button><button type="submit">Open</button></div></form></dialog>
-<script>
-(()=>{const d=document.getElementById('pw'),f=document.getElementById('pwf'),i=document.getElementById('pwi'),e=document.getElementById('pwe');let link=null;
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function open(a,pw){const raw=b64(a.dataset.u);const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)),'AES-GCM',false,['decrypt']);
-const u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12)));return u;}
-document.querySelectorAll('a.locked').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();link=a;i.value='';e.hidden=true;d.showModal();i.focus();}));
-document.getElementById('pwc').onclick=()=>d.close();
-f.addEventListener('submit',async ev=>{ev.preventDefault();const w=window.open('about:blank','_blank');try{const u=await open(link,i.value);w.location=u;d.close();}catch(_){w&&w.close();e.hidden=false;i.select();}});})();
-</script>
 <script>/* visitor counter: one anonymous ping per page, no cookies (stats at cities-game.up.railway.app/stats) */(function(){try{if(location.protocol==='file:'||/^(localhost|127\.|\[::1\])/.test(location.hostname))return;var k='ns_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}var s=location.host,p=location.pathname;if(s==='nschaumann.com'){var f=p.split('/')[1];if(f)s+='/'+f}navigator.sendBeacon('https://cities-game.up.railway.app/api/hit',new Blob([JSON.stringify({site:s,path:p,vid:v,ref:document.referrer})],{type:'text/plain'}))}catch(e){}})();</script>
 </body>
 </html>
