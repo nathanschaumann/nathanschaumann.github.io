@@ -3,6 +3,5 @@
   "rate": "/spoken-information-rate/",
   "certs": "/certifications/",
   "vocab": "/vocab-size-test/",
-  "readers": "/graded-readers/",
-  "cognates": "https://github.com/nathanschaumann/cognate-tables"
+  "cognates": "/cognate-tables/"
 }
