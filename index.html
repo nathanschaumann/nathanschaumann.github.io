@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tab="apps">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +36,12 @@
   .links a.ic svg { width: 24px; height: 24px; }
   .links a.ic:hover, .links a.ic:focus-visible { border-color: var(--accent); }
   section { margin-bottom: 44px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: -12px 0 28px; }
+  .tabs a { padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tabs a:hover { color: var(--ink); }
+  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="projects"] .tabs a[data-tab="projects"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
+  html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="projects"] section:not([data-tab="projects"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
+  section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   .card { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
@@ -71,9 +77,15 @@
       <li><a class="ic resume" href="/Nathan%20Schaumann%20-%20Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)" title="Resume (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></a></li>
     </ul>
   </header>
+  <nav class="tabs" aria-label="Sections">
+    <a href="/" data-tab="apps">Live web apps</a>
+    <a href="/music/" data-tab="music">Music</a>
+    <a href="/projects/" data-tab="projects">Other projects</a>
+    <a href="/private/" data-tab="private">Private</a>
+  </nav>
 
   <main>
-    <section>
+    <section data-tab="apps">
       <h2>Live web apps</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/transcribe.jpg" alt="" loading="lazy"></div><div class="body"><h3>Transcribe audio or video</h3><p>Drop in any audio or video file and get a full text transcript back. Free, no sign-up.</p><a class="go" href="https://nschaumann-transcribe.up.railway.app" target="_blank" rel="noopener" aria-label="Open Transcribe audio or video">Open →</a></div></div>
@@ -86,18 +98,29 @@
       </div>
     </section>
 
-    <section>
-      <h2>Other projects</h2>
+    <section data-tab="music">
+      <h2>Music</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/youtube-channel.jpg" alt="" loading="lazy"></div><div class="body"><h3>Piano on YouTube</h3><p>My piano channel: classical performances, pop arrangements and duets, 235 videos.</p><a class="go" href="https://www.youtube.com/@nathanschaumann" target="_blank" rel="noopener" aria-label="Open my piano channel on YouTube">Watch →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/rach-2.jpg" alt="" loading="lazy"></div><div class="body"><h3>Rachmaninoff 2, solo piano</h3><p>My own solo-piano arrangement of Rachmaninoff's Piano Concerto No. 2, all three movements, played live at Dumke Recital Hall.</p><a class="go" href="https://www.youtube.com/watch?v=Mk_KA8KCiCU" target="_blank" rel="noopener" aria-label="Watch my Rachmaninoff 2 solo arrangement">Watch →</a></div></div>
         <div class="card"><div class="media"><img src="/images/classical-christmas.jpg" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>A Classical Christmas</h3><p>My solo piano Christmas album with Deseret Music: ten carols and holiday favorites I arranged and recorded. On Spotify, Apple Music, YouTube and everywhere else.</p><a class="go" href="/classical-christmas/" target="_blank" rel="noopener" aria-label="Listen to A Classical Christmas">Listen →</a></div></div>
-        <div class="card"><div class="media"><img src="/certifications/og.png" alt="" loading="lazy"></div><div class="body"><h3>My ACTFL certifications</h3><p>12 official ACTFL proficiency ratings in five languages, with each certificate and its verification number.</p><a class="go" href="/certs/" target="_blank" rel="noopener" aria-label="Open my ACTFL certifications">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/cognate-tables/og.png" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>Cognate tables</h3><p>111,711 word pairs that look like the same word across six languages, like Spanish <i>nación</i> and English <i>nation</i>, or Russian <i>театр</i> and English <i>theater</i>.</p><a class="go" href="/cognate-tables/" target="_blank" rel="noopener" aria-label="Open the cognate tables">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/spoken-information-rate/og.png" alt="" loading="lazy"></div><div class="body"><h3>Spoken information-rate study</h3><p>How much meaning per minute do Spanish, Portuguese, French, Russian and Armenian deliver? A relative comparison.</p><a class="go" href="/rate/" target="_blank" rel="noopener" aria-label="Open the spoken information-rate study">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/musicnotes.jpg" alt="" loading="lazy"></div><div class="body"><h3>Sheet music on Musicnotes</h3><p>My published arrangements for piano, violin, cello and voice: hymns, pop songs and classical pieces.</p><a class="go" href="https://www.musicnotes.com/artists/nathan-schaumann" target="_blank" rel="noopener" aria-label="Browse my sheet music on Musicnotes">Browse →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/free-sheet-music.jpg" alt="" loading="lazy"></div><div class="body"><h3>Free sheet music</h3><p>Arrangements I give away: piano solos, plus pieces for piano with violin, cello and voice.</p><a class="go" href="https://drive.google.com/drive/folders/10_qsXfILp9MR8dKa0S5nTMa86SC9aFqT" target="_blank" rel="noopener" aria-label="Open the free sheet music folder">Browse →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/duo-channel.jpg" alt="" loading="lazy"></div><div class="body"><h3>Piano &amp; cello duo</h3><p>Hymns and inspirational songs I arranged and recorded with cellist Nathan Cox. 73 videos.</p><a class="go" href="https://www.youtube.com/@nathanschaumannnathancox4760" target="_blank" rel="noopener" aria-label="Open the piano and cello duo channel on YouTube">Watch →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/armenian-channel.jpg" alt="" loading="lazy"></div><div class="body"><h3>Ոգեշնչող Երգեր (Inspiring Songs)</h3><p>Inspirational songs in Armenian, performed with piano, cello and voice. 17 videos.</p><a class="go" href="https://www.youtube.com/channel/UCaTWRQ4MEsoT1Z7IXswdVcA" target="_blank" rel="noopener" aria-label="Open the Armenian songs channel on YouTube">Watch →</a></div></div>
         <div class="card"><div class="media"><img src="/images/music-ranks-2026.jpg?v=2" alt="" loading="lazy" style="object-position:0% 0%"></div><div class="body"><h3>The Best Songs of 2026</h3><p>Every song released in 2026 that I rated a 7 or higher</p><a class="go" href="https://music-ranks-production.up.railway.app/2026/" target="_blank" rel="noopener" aria-label="Open The Best Songs of 2026">Open →</a></div></div>
       </div>
     </section>
-    <section>
+
+    <section data-tab="projects">
+      <h2>Other projects</h2>
+      <div class="grid">
+        <div class="card"><div class="media"><img src="/certifications/og.png" alt="" loading="lazy"></div><div class="body"><h3>My ACTFL certifications</h3><p>12 official ACTFL proficiency ratings in five languages, with each certificate and its verification number.</p><a class="go" href="/certs/" target="_blank" rel="noopener" aria-label="Open my ACTFL certifications">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/cognate-tables/og.png" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>Cognate tables</h3><p>111,711 word pairs that look like the same word across six languages, like Spanish <i>nación</i> and English <i>nation</i>, or Russian <i>театр</i> and English <i>theater</i>.</p><a class="go" href="/cognate-tables/" target="_blank" rel="noopener" aria-label="Open the cognate tables">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/spoken-information-rate/og.png" alt="" loading="lazy"></div><div class="body"><h3>Spoken information-rate study</h3><p>How much meaning per minute do Spanish, Portuguese, French, Russian and Armenian deliver? A relative comparison.</p><a class="go" href="/rate/" target="_blank" rel="noopener" aria-label="Open the spoken information-rate study">Open →</a></div></div>
+      </div>
+    </section>
+    <section data-tab="private">
       <h2>Private</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/monkeyc-speaking.jpg" alt="" loading="lazy" style="object-position:51% 70%;transform-origin:51% 70%;scale:1.1"></div><div class="body"><h3>MonkeyC Speaking</h3><p>A speaking-practice app for language learners: pronounce, shadow, translate and read aloud, scored by speech recognition, with lessons that step up in difficulty.</p><a class="go" href="https://monkeyc-speaking-production.up.railway.app" target="_blank" rel="noopener" aria-label="Open MonkeyC Speaking">Open →</a></div></div>
@@ -110,6 +133,13 @@
 
   <footer>Built with Claude</footer>
 </div>
+<script>/* tabs: each section has its own URL (/, /music/, /projects/, /private/); clicks switch without a reload */
+(function(){var T={'/':'apps','/music/':'music','/projects/':'projects','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',projects:'Other projects · Nathan Schaumann',private:'Private · Nathan Schaumann'};
+function show(t){document.documentElement.dataset.tab=t;document.title=N[t];}
+show(T[location.pathname]||document.documentElement.dataset.tab);
+document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
+addEventListener('popstate',function(){show(T[location.pathname]||'apps');});})();
+</script>
 <script>/* visitor counter: one anonymous ping per page, no cookies (stats at cities-game.up.railway.app/stats) */(function(){try{if(location.protocol==='file:'||/^(localhost|127\.|\[::1\])/.test(location.hostname))return;var k='ns_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}var s=location.host,p=location.pathname;if(s==='nschaumann.com'){var f=p.split('/')[1];if(f)s+='/'+f}navigator.sendBeacon('https://cities-game.up.railway.app/api/hit',new Blob([JSON.stringify({site:s,path:p,vid:v,ref:document.referrer})],{type:'text/plain'}))}catch(e){}})();</script>
 </body>
 </html>

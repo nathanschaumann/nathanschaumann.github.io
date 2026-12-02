@@ -6,3 +6,6 @@ Short links for resumes, e.g. `nschaumann.com/tests` -> the proficiency tests. T
 1. Edit `links.json` (short name -> target path or URL). Don't reuse the name of a project repo.
 2. `python3 build.py` regenerates the redirect pages (and removes ones no longer listed).
 3. Commit and push; after GitHub Pages publishes (~1 min), `python3 check.py` must print OK for every link.
+
+Section tabs (2026-12-02): `/`, `/music/`, `/projects/`, `/private/` are one page. Edit only `index.html`, then run
+`python3 build.py`, which rewrites the three tab copies (they differ only in the starting tab, title and canonical URL).
