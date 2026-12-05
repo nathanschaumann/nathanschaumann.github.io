@@ -3,5 +3,6 @@
   "rate": "/spoken-information-rate/",
   "certs": "/certifications/",
   "vocab": "/vocab-size-test/",
-  "cognates": "/cognate-tables/"
+  "cognates": "/cognate-tables/",
+  "projects": "/language-learning/"
 }

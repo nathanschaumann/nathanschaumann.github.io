@@ -40,8 +40,8 @@
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: -12px 0 28px; }
   .tabs a { padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
   .tabs a:hover { color: var(--ink); }
-  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="projects"] .tabs a[data-tab="projects"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
-  html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="projects"] section:not([data-tab="projects"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
+  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
+  html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="language"] section:not([data-tab="language"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
   section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -81,7 +81,7 @@
   <nav class="tabs" aria-label="Sections">
     <a href="/" data-tab="apps">Live web apps</a>
     <a href="/music/" data-tab="music">Music</a>
-    <a href="/projects/" data-tab="projects">Other projects</a>
+    <a href="/language-learning/" data-tab="language">Language Learning</a>
     <a href="/private/" data-tab="private">Private</a>
   </nav>
 
@@ -90,12 +90,9 @@
       <h2>Live web apps</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/transcribe.jpg" alt="" loading="lazy"></div><div class="body"><h3>Transcribe audio or video</h3><p>Drop in any audio or video file and get a full text transcript back. Free, no sign-up.</p><a class="go" href="https://nschaumann-transcribe.up.railway.app" target="_blank" rel="noopener" aria-label="Open Transcribe audio or video">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/images/input-output-planner.jpg?v=2" alt="" loading="lazy"></div><div class="body"><h3>How Long To Learn a Language?</h3><p>How many months until you can understand, or speak, a language.</p><a class="go" href="https://web-production-3ca82.up.railway.app" target="_blank" rel="noopener" aria-label="Open How Long To Learn a Language?">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/images/pinyin.jpg" alt="" loading="lazy" style="object-position:25% 40%"></div><div class="body"><h3>3-way Chinese translator</h3><p>Like Google Translate, but three at a time: English, Pinyin, and Chinese characters.</p><a class="go" href="https://web-production-4844a.up.railway.app/pinyin/" target="_blank" rel="noopener" aria-label="Open 3-way Chinese translator">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/where-in-cities-game.jpg" alt="" loading="lazy"></div><div class="body"><h3>Where's That City?</h3><p>A daily geography challenge on a 3D globe.</p><a class="go" href="https://cities-game.up.railway.app" target="_blank" rel="noopener" aria-label="Open Where's That City?">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/plane-game.jpg" alt="" loading="lazy" style="object-position:48% 0%"></div><div class="body"><h3>What's That Plane?</h3><p>Real photos of real aircraft. Name the model and climb the leaderboard.</p><a class="go" href="https://web-production-e797.up.railway.app" target="_blank" rel="noopener" aria-label="Open What's That Plane?">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/econ-sandbox/og.png" alt="" loading="lazy" style="object-position:0% 0%"></div><div class="body"><h3>Econ Sandbox</h3><p>A small town economy you can watch run: jobs, prices, homes, banks and businesses. Best on a computer.</p><a class="go" href="/econ-sandbox/" target="_blank" rel="noopener" aria-label="Open Econ Sandbox">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/vocab-size-test/og.png" alt="" loading="lazy"></div><div class="body"><h3>Vocabulary size test</h3><p>A 10-minute test of how many of the most common words you understand in Spanish, Portuguese, Russian or French.</p><a class="go" href="/vocab/" target="_blank" rel="noopener" aria-label="Open the vocabulary size test">Open →</a></div></div>
       </div>
     </section>
 
@@ -113,10 +110,13 @@
       </div>
     </section>
 
-    <section data-tab="projects">
-      <h2>Other projects</h2>
+    <section data-tab="language">
+      <h2>Language Learning</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/monkeyc-waitlist.jpg" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>MonkeyC beta waiting list</h3><p>MonkeyC teaches a language the way you learned your first, through content you can understand, even from zero. Sign up to be a beta tester.</p><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLScgLEnxtgCaLcw0id1F7OM8nmexiRb2VA0R-c9Fg1mZl2G_uQ/viewform" target="_blank" rel="noopener" aria-label="Join the MonkeyC beta waiting list">Join →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/input-output-planner.jpg?v=2" alt="" loading="lazy"></div><div class="body"><h3>How Long To Learn a Language?</h3><p>How many months until you can understand, or speak, a language.</p><a class="go" href="https://web-production-3ca82.up.railway.app" target="_blank" rel="noopener" aria-label="Open How Long To Learn a Language?">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/vocab-size-test/og.png" alt="" loading="lazy"></div><div class="body"><h3>Vocabulary size test</h3><p>A 10-minute test of how many of the most common words you understand in Spanish, Portuguese, Russian or French.</p><a class="go" href="/vocab/" target="_blank" rel="noopener" aria-label="Open the vocabulary size test">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/pinyin.jpg" alt="" loading="lazy" style="object-position:25% 40%"></div><div class="body"><h3>3-way Chinese translator</h3><p>Like Google Translate, but three at a time: English, Pinyin, and Chinese characters.</p><a class="go" href="https://web-production-4844a.up.railway.app/pinyin/" target="_blank" rel="noopener" aria-label="Open 3-way Chinese translator">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/certifications/og.png" alt="" loading="lazy"></div><div class="body"><h3>My ACTFL certifications</h3><p>12 official ACTFL proficiency ratings in five languages, with each certificate and its verification number.</p><a class="go" href="/certs/" target="_blank" rel="noopener" aria-label="Open my ACTFL certifications">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/cognate-tables/og.png" alt="" loading="lazy" style="object-position:50% 0%"></div><div class="body"><h3>Cognate tables</h3><p>111,711 word pairs that look like the same word across six languages, like Spanish <i>nación</i> and English <i>nation</i>, or Russian <i>театр</i> and English <i>theater</i>.</p><a class="go" href="/cognate-tables/" target="_blank" rel="noopener" aria-label="Open the cognate tables">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/spoken-information-rate/og.png" alt="" loading="lazy"></div><div class="body"><h3>Spoken information-rate study</h3><p>How much meaning per minute do Spanish, Portuguese, French, Russian and Armenian deliver? A relative comparison.</p><a class="go" href="/rate/" target="_blank" rel="noopener" aria-label="Open the spoken information-rate study">Open →</a></div></div>
@@ -135,8 +135,8 @@
 
   <footer>Built with Claude</footer>
 </div>
-<script>/* tabs: each section has its own URL (/, /music/, /projects/, /private/); clicks switch without a reload */
-(function(){var T={'/':'apps','/music/':'music','/projects/':'projects','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',projects:'Other projects · Nathan Schaumann',private:'Private · Nathan Schaumann'};
+<script>/* tabs: each section has its own URL (/, /music/, /language-learning/, /private/); clicks switch without a reload */
+(function(){var T={'/':'apps','/music/':'music','/language-learning/':'language','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',language:'Language Learning · Nathan Schaumann',private:'Private · Nathan Schaumann'};
 function show(t){document.documentElement.dataset.tab=t;document.title=N[t];}
 show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
