@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathan Schaumann</title>
-<meta name="description" content="Live web apps, language assessment projects and piano videos by Nathan Schaumann.">
+<meta name="description" content="Games, language-learning tools, economics, music and piano videos by Nathan Schaumann.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nathan Schaumann">
-<meta property="og:description" content="Live web apps, language assessment projects and piano videos.">
+<meta property="og:description" content="Games, language-learning tools, economics, music and piano videos.">
 <meta property="og:url" content="https://nschaumann.com/">
 <meta property="og:image" content="https://nschaumann.com/images/classical-christmas.jpg">
 <meta property="og:image:width" content="1168">
@@ -39,8 +39,8 @@
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: -12px 0 28px; }
   .tabs a { padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
   .tabs a:hover { color: var(--ink); }
-  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
-  html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="language"] section:not([data-tab="language"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
+  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="economics"] .tabs a[data-tab="economics"], html[data-tab="tools"] .tabs a[data-tab="tools"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
+  html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="language"] section:not([data-tab="language"]), html[data-tab="economics"] section:not([data-tab="economics"]), html[data-tab="tools"] section:not([data-tab="tools"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
   section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -78,20 +78,20 @@
     </ul>
   </header>
   <nav class="tabs" aria-label="Sections">
-    <a href="/" data-tab="apps">Live web apps</a>
+    <a href="/" data-tab="apps">Games</a>
     <a href="/music/" data-tab="music">Music</a>
     <a href="/language-learning/" data-tab="language">Language Learning</a>
+    <a href="/economics/" data-tab="economics">Economics</a>
+    <a href="/tools/" data-tab="tools">Tools</a>
     <a href="/private/" data-tab="private">Private</a>
   </nav>
 
   <main>
     <section data-tab="apps">
-      <h2>Live web apps</h2>
+      <h2>Games</h2>
       <div class="grid">
-        <div class="card"><div class="media"><img src="/images/transcribe.jpg" alt="" loading="lazy"></div><div class="body"><h3>Transcribe audio or video</h3><p>Drop in any audio or video file and get a full text transcript back. Free, no sign-up.</p><a class="go" href="https://nschaumann-transcribe.up.railway.app" target="_blank" rel="noopener" aria-label="Open Transcribe audio or video">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/where-in-cities-game.jpg" alt="" loading="lazy"></div><div class="body"><h3>Where's That City?</h3><p>A daily geography challenge on a 3D globe.</p><a class="go" href="https://cities-game.up.railway.app" target="_blank" rel="noopener" aria-label="Open Where's That City?">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/plane-game.jpg" alt="" loading="lazy" style="object-position:48% 0%"></div><div class="body"><h3>What's That Plane?</h3><p>Real photos of real aircraft. Name the model and climb the leaderboard.</p><a class="go" href="https://web-production-e797.up.railway.app" target="_blank" rel="noopener" aria-label="Open What's That Plane?">Open →</a></div></div>
-        <div class="card"><div class="media"><img src="/econ-sandbox/og.png" alt="" loading="lazy" style="object-position:0% 0%"></div><div class="body"><h3>Econ Sandbox</h3><p>A small town economy you can watch run: jobs, prices, homes, banks and businesses. Best on a computer.</p><a class="go" href="/econ-sandbox/" target="_blank" rel="noopener" aria-label="Open Econ Sandbox">Open →</a></div></div>
       </div>
     </section>
 
@@ -121,6 +121,21 @@
         <div class="card"><div class="media"><img src="/spoken-information-rate/og.png" alt="" loading="lazy"></div><div class="body"><h3>Spoken information-rate study</h3><p>How much meaning per minute do Spanish, Portuguese, French, Russian and Armenian deliver? A relative comparison.</p><a class="go" href="/rate/" target="_blank" rel="noopener" aria-label="Open the spoken information-rate study">Open →</a></div></div>
       </div>
     </section>
+    <section data-tab="economics">
+      <h2>Economics</h2>
+      <div class="grid">
+        <div class="card"><div class="media"><img src="/econ-sandbox/og.png" alt="" loading="lazy" style="object-position:0% 0%"></div><div class="body"><h3>Econ Sandbox</h3><p>A small town economy you can watch run: jobs, prices, homes, banks and businesses. Best on a computer.</p><a class="go" href="/econ-sandbox/" target="_blank" rel="noopener" aria-label="Open Econ Sandbox">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/ea-hot-takes.jpg" alt="" loading="lazy"></div><div class="body"><h3>Hot takes on effective altruism</h3><p>A talk on judging good deeds by one rule: does it make the pie bigger? Why the Joker beats the Sultan of Brunei.</p><a class="go" href="https://claude.ai/artifact/N9F49jW57zPekBhkHNHwhF" target="_blank" rel="noopener" aria-label="Open the slides for Hot takes on effective altruism">View slides →</a></div></div>
+      </div>
+    </section>
+
+    <section data-tab="tools">
+      <h2>Tools</h2>
+      <div class="grid">
+        <div class="card"><div class="media"><img src="/images/transcribe.jpg" alt="" loading="lazy"></div><div class="body"><h3>Transcribe audio or video</h3><p>Drop in any audio or video file and get a full text transcript back. Free, no sign-up.</p><a class="go" href="https://nschaumann-transcribe.up.railway.app" target="_blank" rel="noopener" aria-label="Open Transcribe audio or video">Open →</a></div></div>
+      </div>
+    </section>
+
     <section data-tab="private">
       <h2>Private</h2>
       <div class="grid">
@@ -134,8 +149,8 @@
 
   <footer>Built with Claude</footer>
 </div>
-<script>/* tabs: each section has its own URL (/, /music/, /language-learning/, /private/); clicks switch without a reload */
-(function(){var T={'/':'apps','/music/':'music','/language-learning/':'language','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',language:'Language Learning · Nathan Schaumann',private:'Private · Nathan Schaumann'};
+<script>/* tabs: each section has its own URL (/, /music/, /language-learning/, /economics/, /tools/, /private/); clicks switch without a reload */
+(function(){var T={'/':'apps','/music/':'music','/language-learning/':'language','/economics/':'economics','/tools/':'tools','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',language:'Language Learning · Nathan Schaumann',economics:'Economics · Nathan Schaumann',tools:'Tools · Nathan Schaumann',private:'Private · Nathan Schaumann'};
 function show(t){document.documentElement.dataset.tab=t;document.title=N[t];}
 show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});

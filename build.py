@@ -26,7 +26,7 @@ print(f"wrote {len(links)} short links")
 
 # Section tabs: each tab gets its own URL. index.html is the only source; these copies differ only in
 # which tab starts selected, the title and the canonical URL. Re-run after every index.html edit.
-TABS = {"music": "Music", "language-learning": "Language Learning", "private": "Private"}
+TABS = {"music": "Music", "language-learning": "Language Learning", "economics": "Economics", "tools": "Tools", "private": "Private"}
 src = (ROOT / "index.html").read_text()
 assert '<html lang="en" data-tab="apps">' in src
 for slug, label in TABS.items():
