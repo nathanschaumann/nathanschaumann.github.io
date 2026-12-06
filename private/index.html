@@ -42,6 +42,7 @@
   .tabs a:hover { color: var(--ink); }
   html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="economics"] .tabs a[data-tab="economics"], html[data-tab="tools"] .tabs a[data-tab="tools"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
   html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="language"] section:not([data-tab="language"]), html[data-tab="economics"] section:not([data-tab="economics"]), html[data-tab="tools"] section:not([data-tab="tools"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
+  section.featured h2 { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -107,6 +108,16 @@
         <div class="card"><div class="media"><img src="/images/duo-channel.jpg" alt="" loading="lazy"></div><div class="body"><h3>Piano &amp; cello duo</h3><p>Hymns and inspirational songs I arranged and recorded with cellist Nathan Cox. 73 videos.</p><a class="go" href="https://www.youtube.com/@nathanschaumannnathancox4760" target="_blank" rel="noopener" aria-label="Open the piano and cello duo channel on YouTube">Watch →</a></div></div>
         <div class="card"><div class="media"><img src="/images/armenian-channel.jpg" alt="" loading="lazy"></div><div class="body"><h3>Ոգեշնչող Երգեր (Inspiring Songs)</h3><p>Inspirational songs in Armenian, performed with piano, cello and voice. 17 videos.</p><a class="go" href="https://www.youtube.com/channel/UCaTWRQ4MEsoT1Z7IXswdVcA" target="_blank" rel="noopener" aria-label="Open the Armenian songs channel on YouTube">Watch →</a></div></div>
         <div class="card"><div class="media"><img src="/images/music-ranks-2026.jpg?v=2" alt="" loading="lazy" style="object-position:0% 0%"></div><div class="body"><h3>The Best Songs of 2026</h3><p>Every pop song released in 2026 that I rated a 7 or higher</p><a class="go" href="https://music-ranks-production.up.railway.app/2026/" target="_blank" rel="noopener" aria-label="Open The Best Songs of 2026">Open →</a></div></div>
+      </div>
+    </section>
+
+    <section data-tab="music" class="featured">
+      <h2>Featured videos</h2>
+      <div class="grid">
+        <div class="card"><div class="media"><img src="/images/fv-o-divine-redeemer.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="body"><h3>O Divine Redeemer</h3><p>Gounod's song for voice, cello and piano, with Ellie Niver and Nathan Cox. Filmed at BYU.</p><a class="go" href="https://www.youtube.com/watch?v=5DblczeI8OA" target="_blank" rel="noopener" aria-label="Watch O Divine Redeemer">Watch →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/fv-bumblebee.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="body"><h3>Flight of the Bumblebee</h3><p>Cziffra's arrangement of Rimsky-Korsakov. My first-place performance at the Emory Young Artists Piano Competition in Atlanta.</p><a class="go" href="https://www.youtube.com/watch?v=4fqOZSQTBhA" target="_blank" rel="noopener" aria-label="Watch Flight of the Bumblebee">Watch →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/fv-gethsemane.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="body"><h3>Gethsemane</h3><p>A piano and cello music video of our own arrangement, with Nathan Cox.</p><a class="go" href="https://www.youtube.com/watch?v=ZIjjuSGVpFQ" target="_blank" rel="noopener" aria-label="Watch Gethsemane">Watch →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/fv-prokofiev-toccata.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="body"><h3>Prokofiev: Toccata, Op. 11</h3><p>Live at the Laeiszhalle in Hamburg, in the finalists' recital of the Steinway Piano Competition.</p><a class="go" href="https://www.youtube.com/watch?v=fZnrJDCOwaw" target="_blank" rel="noopener" aria-label="Watch Prokofiev Toccata">Watch →</a></div></div>
       </div>
     </section>
 
