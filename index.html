@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-tab="apps">
+<html lang="en" data-tab="music">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,8 +104,8 @@
     </ul>
   </header>
   <nav class="tabs" aria-label="Sections">
-    <a href="/" data-tab="apps">Games</a>
-    <a href="/music/" data-tab="music">Music</a>
+    <a href="/" data-tab="music">Music</a>
+    <a href="/games/" data-tab="apps">Games</a>
     <a href="/language-learning/" data-tab="language">Language Learning</a>
     <a href="/economics/" data-tab="economics">Economics</a>
     <a href="/tools/" data-tab="tools">Tools</a>
@@ -216,12 +216,12 @@
 
   <footer>Built with Claude</footer>
 </div>
-<script>/* tabs: each section has its own URL (/, /music/, /language-learning/, /economics/, /tools/, /private/); clicks switch without a reload */
-(function(){var T={'/':'apps','/music/':'music','/language-learning/':'language','/economics/':'economics','/tools/':'tools','/private/':'private'},N={apps:'Nathan Schaumann',music:'Music · Nathan Schaumann',language:'Language Learning · Nathan Schaumann',economics:'Economics · Nathan Schaumann',tools:'Tools · Nathan Schaumann',private:'Private · Nathan Schaumann'};
+<script>/* tabs: each section has its own URL (/ = Music, /music/, /games/, /language-learning/, /economics/, /tools/, /private/); clicks switch without a reload */
+(function(){var T={'/':'music','/music/':'music','/games/':'apps','/language-learning/':'language','/economics/':'economics','/tools/':'tools','/private/':'private'},N={apps:'Games · Nathan Schaumann',music:'Nathan Schaumann',language:'Language Learning · Nathan Schaumann',economics:'Economics · Nathan Schaumann',tools:'Tools · Nathan Schaumann',private:'Private · Nathan Schaumann'};
 function show(t){document.documentElement.dataset.tab=t;document.title=N[t];}
 show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
-addEventListener('popstate',function(){show(T[location.pathname]||'apps');});})();
+addEventListener('popstate',function(){show(T[location.pathname]||'music');});})();
 </script>
 <script>/* email icon: shows the address in a small popup with a Copy button */(function(){var b=document.getElementById('mailBtn'),p=document.getElementById('mailPop'),c=document.getElementById('mailCopy');if(!b)return;function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden)});p.addEventListener('click',function(e){e.stopPropagation()});document.addEventListener('click',function(){set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});c.addEventListener('click',function(){var a=p.querySelector('.addr').textContent;(navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(function(){c.textContent='Copied'},function(){var r=document.createRange();r.selectNodeContents(p.querySelector('.addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selected'}).then(function(){setTimeout(function(){c.textContent='Copy'},1500)})})})();</script>
 <script>/* visitor counter: one anonymous ping per page, no cookies (stats at cities-game.up.railway.app/stats) */(function(){try{if(location.protocol==='file:'||/^(localhost|127\.|\[::1\])/.test(location.hostname))return;var k='ns_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}var s=location.host,p=location.pathname;if(s==='nschaumann.com'){var f=p.split('/')[1];if(f)s+='/'+f}navigator.sendBeacon('https://cities-game.up.railway.app/api/hit',new Blob([JSON.stringify({site:s,path:p,vid:v,ref:document.referrer})],{type:'text/plain'}))}catch(e){}})();</script>
