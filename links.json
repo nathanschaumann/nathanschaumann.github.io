@@ -1,8 +1,8 @@
 {
   "tests": "/language-proficiency-tests/",
-  "rate": "/spoken-information-rate/",
-  "certs": "/certifications/",
+  "rate": "https://nathanslanguagelearningapp.com/spoken-information-rate/",
+  "certs": "https://nathanslanguagelearningapp.com/certifications/",
   "vocab": "/vocab-size-test/",
-  "cognates": "/cognate-tables/",
+  "cognates": "https://nathanslanguagelearningapp.com/cognate-tables/",
   "projects": "/language-learning/"
 }
