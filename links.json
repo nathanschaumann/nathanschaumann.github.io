@@ -2,7 +2,7 @@
   "tests": "/language-proficiency-tests/",
   "rate": "https://nathanslanguagelearningapp.com/spoken-information-rate/",
   "certs": "https://nathanslanguagelearningapp.com/certifications/",
-  "vocab": "/vocab-size-test/",
+  "vocab": "https://vocab.nathanslanguagelearningapp.com/",
   "cognates": "https://nathanslanguagelearningapp.com/cognate-tables/",
   "projects": "/language-learning/"
 }
