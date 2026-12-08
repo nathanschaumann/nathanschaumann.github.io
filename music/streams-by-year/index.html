@@ -58,16 +58,25 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13px;color:var(--mute)}footer a{color:inherit}
 @media (max-width:600px){#cnt{margin-left:0;width:100%}}
 /* side panel + chart */
+.axy,.axx,.about .src2{display:none}
 .card.lay{padding:14px}
 .side h2{font:700 13px "Red Hat Text",sans-serif;color:var(--mute);margin:0 0 6px}
 .side .ctl{margin:0 0 12px}
 #qn:empty{display:none}
-@media (max-width:899px),(max-height:519px){
+@media (orientation:portrait) and (max-width:899px),(max-width:599px){
+ /* Phone layout A (Nathan picked from mockups, 2026-12-08): search, then a near-square chart, then the buttons. */
  .side h2{display:none}
+ header{padding:10px 16px 14px}.home-link a{padding:2px 0;font-size:13px}
+ h1{font-size:21px;margin:2px 0 0;max-width:none}.src{display:none}
+ main{padding:10px 8px 20px}.card.lay{padding:10px 8px;display:flex;flex-direction:column}
+ .side{display:contents}#find{order:0;margin-bottom:4px}.axy{order:1}.fig{order:2;height:auto;min-height:0;aspect-ratio:1/1.05}.axx{order:3;margin-bottom:12px}
+ .side>.ctl{order:4}.zh{display:none}
+ .axy,.axx{display:block;font-size:12px;color:var(--mute);margin:4px 4px 2px}.axx{text-align:right}
+ .about .src2{display:block}
  #lbls::before{content:"Labels";font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-right:2px}
  .zh{order:9}
 }
-@media (min-width:900px) and (min-height:520px){
+@media (min-width:900px) and (min-height:520px),(orientation:landscape) and (min-width:600px){
  .screen{height:100dvh;display:flex;flex-direction:column}
  header{padding:8px 24px 12px}
  .home-link a{padding:2px 0;font-size:13px}
@@ -90,6 +99,16 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
  .lay{position:relative}
  .side .ctl{margin-bottom:10px}
  footer{padding-top:12px}
+}
+/* Phone turned sideways (layout D, Nathan 2026-12-08): side panel, no header, smaller buttons. */
+@media (orientation:landscape) and (min-width:600px) and (max-height:519px){
+ header{display:none}
+ main{padding:6px}.card.lay{padding:8px;grid-template-columns:208px minmax(0,1fr);gap:10px}
+ .side h2{display:none}
+ .find{margin:0 0 6px}.find input{min-height:36px;font-size:16px}.qx{height:36px}
+ #ctl{gap:4px;margin-bottom:6px}#lbls{gap:4px}
+ .dec,.lbl{min-height:28px;font-size:12px;padding:0 7px;gap:5px}
+ #cnt{display:none}.zh{display:none}
 }
 .about summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font:500 14px "Red Hat Text",sans-serif;color:var(--mute);list-style:none}
 .about summary::-webkit-details-marker{display:none}
@@ -116,11 +135,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
 <div class="ctl" id="lbls"></div>
 <p class="zh"><span id="zhint">Drag a box to zoom. Double-click to reset.</span></p>
 </div>
+<div class="axy" aria-hidden="true">↑ Daily streams</div>
 <div class="fig"><button class="zr" id="zout" hidden>Reset zoom</button><canvas id="c1" role="img" aria-label="Scatter plot of total streams against daily streams, one dot per song"></canvas></div>
+<div class="axx" aria-hidden="true">Total streams →</div>
 </section>
 </main>
 </div>
-<footer><details class="about"><summary>About the data</summary><p>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.</p><p id="lblnote"></p></details></footer>
+<footer><details class="about"><summary>About the data</summary><p class="src2">Every song with 100M+ streams (top 1,000 per release-year page) from <a href="https://kworb.net/spotify/songs_2020.html" target="_blank" rel="noopener">kworb.net</a>, read Dec 8, 2026. Before 2010 kworb groups years into ranges.</p><p>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.</p><p id="lblnote"></p></details></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 {
@@ -178,7 +199,9 @@ const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!lab.size||hit)retu
   g.font='700 13px "Red Hat Text",sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(L[3],0,0);g.fillStyle=L[4];g.fillText(L[3],0,0);g.restore()}}};
 // Search (Nathan, 2026-12-08): type a song or artist; matching dots stay bright, the rest turn grey.
 // Up to 12 matches get their names written beside them. Accents, case and punctuation are ignored.
-let hit=null,zr=2.4,qi=-1;
+// phones in portrait: smaller dots, axis names as captions above/below the chart instead of chart titles
+const NAR=matchMedia('(orientation:portrait) and (max-width:899px),(max-width:599px)');let R0=NAR.matches?1.7:2.4;
+let hit=null,zr=R0,qi=-1;
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const qlab={id:'qlab',afterDatasetsDraw(ch){if(!hit||hit.size>12)return;const g=ch.ctx,A=ch.chartArea,xs=ch.scales.x,ys=ch.scales.y,used=[];g.save();g.font='700 13px "Red Hat Text",sans-serif';g.textBaseline='middle';
  for(const r of [...hit].sort((a,b)=>b[4]-a[4])){const x=xs.getPixelForValue(r[3]),y=ys.getPixelForValue(r[4]);if(x<A.left||x>A.right||y<A.top||y>A.bottom)continue;
@@ -224,8 +247,8 @@ function draw(){
  const tk={color:'#5b6475',font:{size:12},callback:v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''},maxRotation:0,autoSkip:false};
  c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes,qlab],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:rad,pointHoverRadius:6}]},
   options:{responsive:true,maintainAspectRatio:false,parsing:false,
-   scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:true,text:'Total streams',color:'#5b6475'}},
-           y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:true,text:'Daily streams',color:'#5b6475'}}},
+   scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:!NAR.matches,text:'Total streams',color:'#5b6475'}},
+           y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:!NAR.matches,text:'Daily streams',color:'#5b6475'}}},
    plugins:{legend:{display:false},tooltip:{
     // Crowded spot: show the 3 songs with the most daily streams, then "+N more here" (Nathan picked this from mockups, 2026-12-08).
     filter:(it,i,all)=>{it.chart.$n=all.length;const top=[...all].sort((x,y)=>y.raw.y-x.raw.y).slice(0,3);return top.includes(it)},
@@ -255,7 +278,7 @@ function setZ(x0,x1,y0,y1){
  const span=Math.min(Math.log10(s.x.max/s.x.min),Math.log10(s.y.max/s.y.min));
  const cb=zoomed&&span<1.2?(v,i,a)=>i%Math.ceil(a.length/6)?'':fmt(v):(v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''});
  s.x.ticks.callback=cb;s.y.ticks.callback=cb;
- zr=zoomed?Math.min(5,2.4+1.6*(2-Math.min(2,span))):2.4;
+ zr=zoomed?Math.min(5,R0+1.6*(2-Math.min(2,span))):R0;
  $('zout').hidden=!zoomed;draw();
 }
 const cv=$('c1'),pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
@@ -275,6 +298,7 @@ cv.addEventListener('touchend',()=>{t2=null});
 const reset=()=>setZ(X0,X1,Y0,Y1);
 cv.addEventListener('dblclick',reset);$('zout').addEventListener('click',reset);
 const zbox={id:'zbox',afterDraw(ch){if(!box)return;const g=ch.ctx;g.save();g.fillStyle='rgba(31,78,121,.12)';g.strokeStyle='#1F4E79';g.lineWidth=1;g.fillRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.restore()}};
+NAR.addEventListener('change',()=>{if(!c1)return;const n=NAR.matches;R0=n?1.7:2.4;c1.options.scales.x.title.display=c1.options.scales.y.title.display=!n;if(zoomed)draw();else{zr=R0;draw()}});
 if(matchMedia('(hover:none)').matches)$('zhint').textContent='Pinch to zoom. Double-tap to reset.';
 fetch('data.json').then(r=>r.json()).then(j=>{
  B=j.buckets;R=j.rows;R.forEach(r=>r[5]=decOf(r));assignGroups();
