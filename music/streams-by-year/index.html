@@ -91,6 +91,12 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
  .side .ctl{margin-bottom:10px}
  footer{padding-top:12px}
 }
+.about summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font:500 14px "Red Hat Text",sans-serif;color:var(--mute);list-style:none}
+.about summary::-webkit-details-marker{display:none}
+.about summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.about[open] summary::before{transform:rotate(45deg)}
+.about summary:hover{color:var(--ink)}.about summary:focus-visible{outline:2px solid #e0115f;outline-offset:2px}
+.about p{margin:4px 0 8px;max-width:90ch}
 </style>
 </head>
 <body>
@@ -114,7 +120,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
 </section>
 </main>
 </div>
-<footer>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.<span id="lblnote"></span></footer>
+<footer><details class="about"><summary>About the data</summary><p>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.</p><p id="lblnote"></p></details></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 {
@@ -145,7 +151,7 @@ function assignGroups(){
  for(const r of R){const k=r[0]+'|'+r[1],m=B[r[2]].m,q=r[4]/r[3],noise=NOISE.test(r[1])||/white noise|dream supplier/i.test(r[0]);
   r[6]=XADD.has(k)||(XMAS.test(r[1])&&!XNOT.test(r[1])&&!XDROP.has(k))?1:noise?0:m>=2025&&r[4]>=1e6&&r[3]<1.5e9?2:m<2023&&q>=.0015?3:m<1990&&r[4]>=5e5?4:0;r[7]=noise}
  const big=R.filter(r=>!r[6]&&!r[7]&&r[3]>=1e9).sort((a,b)=>a[4]/a[3]-b[4]/b[3]);big.slice(0,Math.round(big.length*.1)).forEach(r=>r[6]=5);
- $('lblnote').textContent=' Labels: '+Object.values(GR).map(g=>g.note).join('; ')+'.';
+ $('lblnote').textContent='Labels: '+Object.values(GR).map(g=>g.note).join('; ')+'.';
 }
 // which group labels are on: all off by default (Nathan, 2026-12-08); each reader's choice is remembered
 let lab=new Set();try{const v=JSON.parse(localStorage.getItem('sby-lab')||'null');if(Array.isArray(v))lab=new Set(v)}catch(e){}
