@@ -27,7 +27,10 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .dec i{width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.35}
 .dec[aria-pressed=true]{color:var(--ink);border-color:#c9ceda;background:#f6f7fa}
 .dec[aria-pressed=true] i{opacity:1}
-.dec:focus-visible{outline:2px solid #e0115f;outline-offset:2px}
+.lbl{font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--grid);background:#fff;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.lbl s{width:16px;height:9px;border-top:1.5px dashed #d6213a;border-bottom:1.5px dashed #1d5fd1;opacity:.4;text-decoration:none}
+.lbl[aria-pressed=true]{color:var(--ink);border-color:#c9ceda;background:#f6f7fa}.lbl[aria-pressed=true] s{opacity:1}
+.lbl:focus-visible,.dec:focus-visible{outline:2px solid #e0115f;outline-offset:2px}
 .all{font:500 13px "Red Hat Text",sans-serif;background:none;border:0;color:#1F4E79;cursor:pointer;padding:8px 4px;text-decoration:underline}
 #cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 .zh{color:var(--mute);font-size:13px;margin:6px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -51,7 +54,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
 <p class="zh"><span id="zhint">Drag a box to zoom in (or pinch). Double-click to zoom back out.</span><button class="all" id="zout" hidden>Zoom out</button></p>
 </section>
 </main>
-<footer>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.</footer>
+<footer>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero. Labels: Christmas songs are picked by title and hand-checked; recent hits are songs released in 2025 or 2026 getting 1M+ streams a day.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 {
@@ -67,15 +70,37 @@ Chart.defaults.animation=false;Chart.defaults.font.family='"Red Hat Text",system
 const DEC=[['Before 1960',0,1960],['1960s',1960,1970],['1970s',1970,1980],['1980s',1980,1990],['1990s',1990,2000],['2000s',2000,2010],['2010s',2010,2020],['2020s',2020,2030]];
 const on=new Set(DEC.map((d,i)=>i));
 let B,R,c1,X0,X1,Y0,Y1;
+// Labeled groups (Nathan picked the lane style from mockups, 2026-12-08). r[6]: 1 = Christmas song, 2 = recent hit.
+// Christmas is by title, not by the December spike, so the label still works in July. Add/exclude by hand as kworb changes.
+const XMAS=/christmas|xmas|santa claus|santa baby|santa tell|santa, can|santa's|jingle|sleigh|mistletoe|\bnoel\b|navidad|rudolph|reindeer|frosty|holly jolly|let it snow|winter wonderland|silent night|deck the hall|o holy night|joy to the world|carol of the bells|little drummer|holidays are coming|holiday season|home for the holidays|happy holidays|silver bells|kalikimaka|underneath the tree|little saint nick|most wonderful time|do you hear what i hear|fairytale of new york|one more sleep|cold outside|mary, did you know|mary's boy child|winter things/i;
+const XNOT=/mr\. lawrence|ghetto christmas|^christmas tree$/i,XADD=new Set(['Pentatonix|Hallelujah',"Meghan Trainor|I'll Be Home",'Sia|Snowman']),XDROP=new Set(['Three Dog Night|Joy To The World']);
+const group=r=>{const k=r[0]+'|'+r[1];if(XADD.has(k)||(XMAS.test(r[1])&&!XNOT.test(r[1])&&!XDROP.has(k)))return 1;return B[r[2]].m>=2025&&r[4]>=1e6&&r[3]<1.5e9&&!/noise/i.test(r[1])?2:0};
+const GR={1:{c:'#d6213a',f:'214,33,58',name:'Christmas songs',tag:'Christmas song'},2:{c:'#1d5fd1',f:'29,95,209',name:'Recent hits',tag:'Recent hit (2025–26, 1M+ a day)'}};
+let labels=true;try{labels=localStorage.getItem('sby-labels')!=='off'}catch(e){}
+// one lane per group: a least-squares line through its songs (in pixels), with dashed edges around 94% of them
+const lanes={id:'lanes',beforeDatasetsDraw(ch){if(!labels)return;const g=ch.ctx,A=ch.chartArea;g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
+ for(const k of [1,2]){const G=GR[k],Q=ch.data.datasets[0].data.filter(p=>p.r[6]===k).map(p=>[ch.scales.x.getPixelForValue(p.x),ch.scales.y.getPixelForValue(p.y)]),n=Q.length;if(n<5)continue;
+  const mx=Q.reduce((s,q)=>s+q[0],0)/n,my=Q.reduce((s,q)=>s+q[1],0)/n,vx=Q.reduce((s,q)=>s+(q[0]-mx)**2,0);if(!vx)continue;
+  const m=Q.reduce((s,q)=>s+(q[0]-mx)*(q[1]-my),0)/vx,res=Q.map(q=>q[1]-(my+m*(q[0]-mx))).sort((a,b)=>a-b),lo=res[Math.floor(n*.03)]-8,hi=res[Math.floor(n*.97)]+8;
+  const x0=Math.min(...Q.map(q=>q[0]))-10,x1=Math.max(...Q.map(q=>q[0]))+10,f=(x,o)=>my+m*(x-mx)+o;
+  g.beginPath();g.moveTo(x0,f(x0,lo));g.lineTo(x1,f(x1,lo));g.lineTo(x1,f(x1,hi));g.lineTo(x0,f(x0,hi));g.closePath();g.fillStyle=`rgba(${G.f},.07)`;g.fill();
+  g.setLineDash([6,4]);g.strokeStyle=G.c;g.lineWidth=1.5;for(const o of [lo,hi]){g.beginPath();g.moveTo(x0,f(x0,o));g.lineTo(x1,f(x1,o));g.stroke()}g.setLineDash([]);
+  const lx=Math.max(A.left+90,Math.min(A.right-90,x0+(x1-x0)*(k===1?.62:.5))),t=`${G.name} (${n})`;
+  // narrow charts make the lanes steep: write the labels flat, Christmas at the lane's top end, hits at its left end
+  const flat=A.width<560,fx=k===1?Math.min(A.right-4,x1):Math.max(A.left+4,x0),fy=Math.max(A.top+14,(k===1?f(x1,lo):f(x0,lo))-(k===1?6:8));
+  g.save();if(flat){g.translate(fx,fy);g.textAlign=k===1?'right':'left'}else{g.translate(lx,f(lx,lo)-6);g.rotate(Math.atan(m));g.textAlign='center'}g.font='700 13px "Red Hat Text",sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,0,0);g.fillStyle=G.c;g.fillText(t,0,0);g.restore()}
+ g.restore()}};
 const decOf=r=>DEC.findIndex(d=>B[r[2]].m>=d[1]&&B[r[2]].m<d[2]);
 const major=c=>Number.isInteger(Math.round(Math.log10(c.tick.value)*1e6)/1e6)?'#e3e6ec':'transparent';
 function draw(){
  const rows=R.filter(r=>on.has(r[5]));
  $('cnt').textContent=rows.length.toLocaleString()+' songs';
- const data=rows.map(r=>({x:r[3],y:r[4],r})),col=rows.map(r=>rgba(yc(B[r[2]].m),.55));
- if(c1){c1.data.datasets[0].data=data;c1.data.datasets[0].pointBackgroundColor=col;c1.update('none');return}
+ rows.sort((a,b)=>(a[6]>0)-(b[6]>0)); // labeled songs drawn on top
+ const lb=r=>labels&&r[6];
+ const data=rows.map(r=>({x:r[3],y:r[4],r})),col=rows.map(r=>rgba(yc(B[r[2]].m),lb(r)?.9:.55)),bc=rows.map(r=>lb(r)?GR[r[6]].c:'transparent'),bw=rows.map(r=>lb(r)?1.4:0);
+ if(c1){const d=c1.data.datasets[0];d.data=data;d.pointBackgroundColor=col;d.pointBorderColor=bc;d.pointBorderWidth=bw;c1.update('none');return}
  const tk={color:'#5b6475',font:{size:12},callback:v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''},maxRotation:0,autoSkip:false};
- c1=new Chart($('c1'),{type:'scatter',plugins:[zbox],data:{datasets:[{data,pointBackgroundColor:col,pointBorderWidth:0,pointRadius:2.4,pointHoverRadius:5}]},
+ c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:2.4,pointHoverRadius:5}]},
   options:{responsive:true,maintainAspectRatio:false,parsing:false,
    scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:true,text:'Total streams',color:'#5b6475'}},
            y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:true,text:'Daily streams',color:'#5b6475'}}},
@@ -83,19 +108,20 @@ function draw(){
     // Crowded spot: show the 3 songs with the most daily streams, then "+N more here" (Nathan picked this from mockups, 2026-12-08).
     filter:(it,i,all)=>{it.chart.$n=all.length;const top=[...all].sort((x,y)=>y.raw.y-x.raw.y).slice(0,3);return top.includes(it)},
     itemSort:(a,b)=>b.raw.y-a.raw.y,
-    callbacks:{title:()=>'',label:c=>{const r=c.raw.r;return[`${clip(r[1],60)} · ${clip(r[0],40)} · ${B[r[2]].l}`,`Total ${fmt(r[3])} · Daily ${fmt(r[4])}`]},
+    callbacks:{title:()=>'',label:c=>{const r=c.raw.r;return[`${clip(r[1],60)} · ${clip(r[0],40)} · ${B[r[2]].l}`,`Total ${fmt(r[3])} · Daily ${fmt(r[4])}`,...(r[6]?[GR[r[6]].tag]:[])]},
      afterBody:it=>{const n=it[0]?.chart.$n||0;return n>3?[`+ ${n-3} more here`]:[]}}}}}});
 }
 function controls(){
  const n=DEC.map((d,i)=>R.filter(r=>r[5]===i).length);
  $('ctl').innerHTML=DEC.map((d,i)=>{const c=yc((Math.max(d[1],1950)+Math.min(d[2],2027))/2);return `<button class="dec" data-d="${i}" aria-pressed="${on.has(i)}" style="--c:rgb(${c.join(',')})" title="${n[i].toLocaleString()} songs"><i></i>${d[0]}</button>`}).join('')+
-  `<button class="all" data-all>All</button><button class="all" data-none>None</button><span id="cnt"></span>`;
+  `<button class="all" data-all>All</button><button class="all" data-none>None</button><button class="lbl" data-lbl aria-pressed="${labels}"><s></s>Labels</button><span id="cnt"></span>`;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.d!=null){const i=+b.dataset.d;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));}
  else if(b.hasAttribute('data-all')){DEC.forEach((d,i)=>on.add(i));document.querySelectorAll('.dec').forEach(x=>x.setAttribute('aria-pressed','true'))}
  else if(b.hasAttribute('data-none')){on.clear();document.querySelectorAll('.dec').forEach(x=>x.setAttribute('aria-pressed','false'))}
+ else if(b.hasAttribute('data-lbl')){labels=!labels;b.setAttribute('aria-pressed',labels);try{localStorage.setItem('sby-labels',labels?'on':'off')}catch(e){}}
  else return;
  draw();
 });
@@ -130,7 +156,7 @@ cv.addEventListener('dblclick',reset);$('zout').addEventListener('click',reset);
 const zbox={id:'zbox',afterDraw(ch){if(!box)return;const g=ch.ctx;g.save();g.fillStyle='rgba(31,78,121,.12)';g.strokeStyle='#1F4E79';g.lineWidth=1;g.fillRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.restore()}};
 if(matchMedia('(hover:none)').matches)$('zhint').textContent='Pinch to zoom in. Double-tap to zoom back out.';
 fetch('data.json').then(r=>r.json()).then(j=>{
- B=j.buckets;R=j.rows;R.forEach(r=>r[5]=decOf(r));
+ B=j.buckets;R=j.rows;R.forEach(r=>{r[5]=decOf(r);r[6]=group(r)});
  for(let i=R.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[R[i],R[k]]=[R[k],R[i]]}
  X0=1e8;X1=Math.pow(10,Math.ceil(Math.log10(Math.max(...R.map(r=>r[3])))));Y0=1e3;Y1=Math.pow(10,Math.ceil(Math.log10(Math.max(...R.map(r=>r[4])))));
  if(j.asof){const d=new Date(j.asof+'T12:00:00');$('asof').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
