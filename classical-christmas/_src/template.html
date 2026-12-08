@@ -1,0 +1,101 @@
+<title>A Classical Christmas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one candlelit column — cover, title, a stack of service buttons, then the track list. Single dark theme on purpose, matching the album art. */
+:root {
+  --bg: #140d08;
+  --bg-2: #1e140c;
+  --line: #3a2a1b;
+  --fg: #f3e6cf;
+  --muted: #b49c7c;
+  --gold: #e9b866;
+  --gold-hi: #ffd890;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --italic: "Cormorant Garamond", Georgia, serif;
+  --body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html { background: var(--bg); }
+body {
+  background: radial-gradient(120% 60% at 70% 0%, #3a230f 0%, var(--bg) 60%) var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  min-height: 100vh;
+}
+.wrap {
+  max-width: 460px;
+  margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px;
+}
+.hero { display: flex; align-items: center; gap: 18px; padding-bottom: 4px; }
+.cover {
+  flex: none; width: 88px; height: 88px; border-radius: 6px; display: block; object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line); opacity: .9;
+}
+header { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+h1 {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.25rem, 5vw, 1.6rem); letter-spacing: .04em; line-height: 1.15;
+  color: var(--gold-hi); text-wrap: balance;
+}
+.sub { margin: 0; font-family: var(--italic); font-style: italic; font-size: 1.1rem; color: var(--fg); }
+.by { margin: 2px 0 0; font-size: .82rem; color: var(--muted); letter-spacing: .02em; }
+ul { list-style: none; margin: 0; padding: 0; }
+.group { display: flex; flex-direction: column; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 8px; }
+@media (max-width: 420px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.grid a {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 6px 2px; border-radius: 12px; color: var(--fg); text-decoration: none;
+}
+.grid a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.logo {
+  width: 60px; height: 60px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 18px -8px rgba(0,0,0,.6);
+  transition: transform .15s, box-shadow .15s;
+}
+.logo svg { width: 30px; height: 30px; }
+.logo.big svg { width: 42px; height: 42px; }
+img.logo { object-fit: cover; }
+.grid a:hover .logo { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--gold), 0 10px 22px -8px rgba(233,184,102,.4); }
+.svc { font-size: .82rem; font-weight: 500; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+h2 {
+  margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: .85rem;
+  letter-spacing: .18em; color: var(--gold); text-align: center;
+}
+.tracks { counter-reset: t; display: flex; flex-direction: column; }
+.tracks li {
+  counter-increment: t; display: flex; gap: 14px; padding: 9px 4px;
+  border-bottom: 1px solid var(--line); font-size: .92rem; color: var(--fg);
+}
+.tracks li::before {
+  content: counter(t); width: 1.4em; text-align: right; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+footer { text-align: center; font-size: .75rem; color: var(--muted); line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .logo { transition: none; } }
+</style>
+
+<main class="wrap">
+  <div class="hero">
+  <img class="cover" src="data:image/jpeg;base64,%%IMG%%" alt="Album cover: A Classical Christmas, a grand piano keyboard lit by Christmas lights">
+  <header>
+    <h1>A Classical Christmas</h1>
+    <p class="sub">Holiday Favorites for Solo Piano</p>
+    <p class="by">Nathan Schaumann · Deseret Music</p>
+  </header>
+  </div>
+%%LINKS%%
+  <section>
+    <h2>TRACKS</h2>
+    <ol class="tracks" style="list-style:none;margin:0;padding:0">
+%%TRACKS%%
+    </ol>
+  </section>
+  <footer>Arranged by Nathan Schaumann, Nathan Cox, Jacob Schaumann, Scott Holden<br>℗ 2026 Shadow Mountain Records</footer>
+</main>
