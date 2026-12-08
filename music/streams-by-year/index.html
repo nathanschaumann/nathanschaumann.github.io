@@ -106,8 +106,8 @@ function assignGroups(){
  const big=R.filter(r=>!r[6]&&!r[7]&&r[3]>=1e9).sort((a,b)=>a[4]/a[3]-b[4]/b[3]);big.slice(0,Math.round(big.length*.1)).forEach(r=>r[6]=5);
  $('lblnote').textContent=' Labels: '+Object.values(GR).map(g=>g.note).join('; ')+'.';
 }
-// which group labels are on: only Christmas by default (Nathan, 2026-12-08); each reader's choice is remembered
-let lab=new Set([1]);try{const v=JSON.parse(localStorage.getItem('sby-lab')||'null');if(Array.isArray(v))lab=new Set(v)}catch(e){}
+// which group labels are on: all off by default (Nathan, 2026-12-08); each reader's choice is remembered
+let lab=new Set();try{const v=JSON.parse(localStorage.getItem('sby-lab')||'null');if(Array.isArray(v))lab=new Set(v)}catch(e){}
 // one lane per group: a least-squares line through its songs (in pixels), with dashed edges around 94% of them
 const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!lab.size||hit)return;const g=ch.ctx,A=ch.chartArea,boxes=[];g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
  g.font='700 13px "Red Hat Text",sans-serif';
