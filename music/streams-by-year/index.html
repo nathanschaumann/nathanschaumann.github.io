@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Built 2026-12-08 from a private mockup (Nathan asked: just the top chart, plus a toggle per decade). Light theme only, like his other public sites.
+   Layout 2026-12-08 (his ask): on a laptop-size screen the whole chart fits without scrolling: slim header, controls in a left side panel, chart fills the rest.
    Zoom added 2026-12-08 (his ask): drag a box, pinch or ctrl+scroll; double-click resets. No normalized:true: with zoom it hides points, since the data isn't sorted. */
 :root{--bg:#eef0f4;--panel:#fff;--ink:#111827;--mute:#5b6475;--grid:#e3e6ec;--band:#0b1f4b}
 *{box-sizing:border-box;min-width:0}
@@ -24,11 +25,11 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .card{background:var(--panel);border-radius:10px;padding:16px 16px 12px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dec{font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--grid);background:#fff;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.dec i{width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.35}
+.dec i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.35}
 .dec[aria-pressed=true]{color:var(--ink);border-color:#c9ceda;background:#f6f7fa}
 .dec[aria-pressed=true] i{opacity:1}
 .lbl{font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--grid);background:#fff;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.lbl s{width:12px;height:12px;border-radius:3px;border:2px solid var(--c);background:transparent}
+.lbl s{flex:none;width:12px;height:12px;border-radius:3px;border:2px solid var(--c);background:transparent}
 .lbl:hover{border-color:var(--c)}
 .ctl+.ctl{margin-top:-4px}.ctl b{font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-right:2px}
 .lbl[aria-pressed=true]{color:#fff;border-color:var(--c);background:var(--c)}.lbl[aria-pressed=true] s{background:#fff;border-color:#fff}
@@ -56,23 +57,63 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .fig{position:relative;height:min(620px,72vh);min-height:360px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13px;color:var(--mute)}footer a{color:inherit}
 @media (max-width:600px){#cnt{margin-left:0;width:100%}}
+/* side panel + chart */
+.card.lay{padding:14px}
+.side h2{font:700 13px "Red Hat Text",sans-serif;color:var(--mute);margin:0 0 6px}
+.side .ctl{margin:0 0 12px}
+#qn:empty{display:none}
+@media (max-width:899px),(max-height:519px){
+ .side h2{display:none}
+ #lbls::before{content:"Labels";font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-right:2px}
+ .zh{order:9}
+}
+@media (min-width:900px) and (min-height:520px){
+ .screen{height:100dvh;display:flex;flex-direction:column}
+ header{padding:8px 24px 12px}
+ .home-link a{padding:2px 0;font-size:13px}
+ h1{font-size:clamp(22px,2.2vw,28px);margin:2px 0 4px;max-width:none}
+ .src{font-size:13px;max-width:none}
+ main{flex:1;min-height:0;width:100%;max-width:1440px;padding:12px 16px 14px}
+ .card.lay{height:100%;display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px}
+ .side{overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#c9ceda transparent;padding:2px}
+ .fig{height:100%;min-height:0}
+ .find{margin:0 0 14px;flex-wrap:wrap;max-width:none}
+ .find input{min-height:40px}.qx{height:40px}
+ #qn{position:static;width:100%;font-size:13px;margin-top:-4px}
+ #qs{top:44px;width:min(380px,60vw);right:auto}
+ #ctl{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #lbls{flex-direction:column;align-items:stretch;gap:5px}
+ .dec,.lbl{min-height:31px;font-size:13px;padding:0 10px}
+ .dec{gap:6px}
+ #cnt{grid-column:1/-1;margin:2px 0 0;font-size:13px}
+ .zh{position:absolute;z-index:1;right:30px;bottom:74px;margin:0;font-size:13px;pointer-events:none;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px}
+ .lay{position:relative}
+ .side .ctl{margin-bottom:10px}
+ footer{padding-top:12px}
+}
 </style>
 </head>
 <body>
+<div class="screen">
 <header>
 <nav class="home-link"><a href="https://nschaumann.com/music/">← All Projects</a></nav>
 <h1>Daily Spotify streams against all-time totals, by release year</h1>
 <p class="src">Every song with 100M+ streams (top 1,000 per release-year page) from <a href="https://kworb.net/spotify/songs_2020.html" target="_blank" rel="noopener">kworb.net</a>, read <span id="asof">Dec 8, 2026</span>. Before 2010 kworb groups years into ranges.</p>
 </header>
 <main>
-<section class="card" aria-label="Total vs daily streams chart">
+<section class="card lay" aria-label="Total vs daily streams chart">
+<div class="side">
 <div class="find" id="find"><span class="qw"><input id="q" type="search" placeholder="Find a song or artist" autocomplete="off" spellcheck="false" aria-label="Find a song or artist" aria-controls="qs"><button class="qx" id="qx" aria-label="Clear search">×</button></span><span id="qn"></span><ul id="qs" hidden></ul></div>
+<h2>Release year</h2>
 <div class="ctl" id="ctl"></div>
+<h2>Labels</h2>
 <div class="ctl" id="lbls"></div>
+<p class="zh"><span id="zhint">Drag a box to zoom. Double-click to reset.</span></p>
+</div>
 <div class="fig"><button class="zr" id="zout" hidden>Reset zoom</button><canvas id="c1" role="img" aria-label="Scatter plot of total streams against daily streams, one dot per song"></canvas></div>
-<p class="zh"><span id="zhint">Drag a box to zoom in (or pinch). Double-click to zoom back out.</span></p>
 </section>
 </main>
+</div>
 <footer>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.<span id="lblnote"></span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -190,7 +231,7 @@ function controls(){
  const n=DEC.map((d,i)=>R.filter(r=>r[5]===i).length);
  $('ctl').innerHTML=DEC.map((d,i)=>{const c=yc((Math.max(d[1],1950)+Math.min(d[2],2027))/2);return `<button class="dec" data-d="${i}" aria-pressed="${on.has(i)}" style="--c:rgb(${c.join(',')})" title="${n[i].toLocaleString()} songs"><i></i>${d[0]}</button>`}).join('')+
   `<span id="cnt"></span>`;
- $('lbls').innerHTML='<b>Labels</b>'+Object.entries(GR).map(([k,g])=>`<button class="lbl" data-lbl="${k}" aria-pressed="${lab.has(+k)}" style="--c:${g.c}"><s></s>${g.name}</button>`).join('');
+ $('lbls').innerHTML=Object.entries(GR).map(([k,g])=>`<button class="lbl" data-lbl="${k}" aria-pressed="${lab.has(+k)}" style="--c:${g.c}"><s></s>${g.name}</button>`).join('');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -228,7 +269,7 @@ cv.addEventListener('touchend',()=>{t2=null});
 const reset=()=>setZ(X0,X1,Y0,Y1);
 cv.addEventListener('dblclick',reset);$('zout').addEventListener('click',reset);
 const zbox={id:'zbox',afterDraw(ch){if(!box)return;const g=ch.ctx;g.save();g.fillStyle='rgba(31,78,121,.12)';g.strokeStyle='#1F4E79';g.lineWidth=1;g.fillRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);g.restore()}};
-if(matchMedia('(hover:none)').matches)$('zhint').textContent='Pinch to zoom in. Double-tap to zoom back out.';
+if(matchMedia('(hover:none)').matches)$('zhint').textContent='Pinch to zoom. Double-tap to reset.';
 fetch('data.json').then(r=>r.json()).then(j=>{
  B=j.buckets;R=j.rows;R.forEach(r=>r[5]=decOf(r));assignGroups();
  for(let i=R.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[R[i],R[k]]=[R[k],R[i]]}
