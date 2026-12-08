@@ -78,7 +78,7 @@ const group=r=>{const k=r[0]+'|'+r[1];if(XADD.has(k)||(XMAS.test(r[1])&&!XNOT.te
 const GR={1:{c:'#d6213a',f:'214,33,58',name:'Christmas songs',tag:'Christmas song'},2:{c:'#1d5fd1',f:'29,95,209',name:'Recent hits',tag:'Recent hit (2025–26, 1M+ a day)'}};
 let labels=true;try{labels=localStorage.getItem('sby-labels')!=='off'}catch(e){}
 // one lane per group: a least-squares line through its songs (in pixels), with dashed edges around 94% of them
-const lanes={id:'lanes',beforeDatasetsDraw(ch){if(!labels)return;const g=ch.ctx,A=ch.chartArea;g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
+const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab={};if(!labels)return;const g=ch.ctx,A=ch.chartArea;g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
  for(const k of [1,2]){const G=GR[k],Q=ch.data.datasets[0].data.filter(p=>p.r[6]===k).map(p=>[ch.scales.x.getPixelForValue(p.x),ch.scales.y.getPixelForValue(p.y)]),n=Q.length;if(n<5)continue;
   const mx=Q.reduce((s,q)=>s+q[0],0)/n,my=Q.reduce((s,q)=>s+q[1],0)/n,vx=Q.reduce((s,q)=>s+(q[0]-mx)**2,0);if(!vx)continue;
   const m=Q.reduce((s,q)=>s+(q[0]-mx)*(q[1]-my),0)/vx,res=Q.map(q=>q[1]-(my+m*(q[0]-mx))).sort((a,b)=>a-b),lo=res[Math.floor(n*.03)]-8,hi=res[Math.floor(n*.97)]+8;
@@ -88,8 +88,11 @@ const lanes={id:'lanes',beforeDatasetsDraw(ch){if(!labels)return;const g=ch.ctx,
   const lx=Math.max(A.left+90,Math.min(A.right-90,x0+(x1-x0)*(k===1?.62:.5))),t=`${G.name} (${n})`;
   // narrow charts make the lanes steep: write the labels flat, Christmas at the lane's top end, hits at its left end
   const flat=A.width<560,fx=k===1?Math.min(A.right-4,x1):Math.max(A.left+4,x0),fy=Math.max(A.top+14,(k===1?f(x1,lo):f(x0,lo))-(k===1?6:8));
-  g.save();if(flat){g.translate(fx,fy);g.textAlign=k===1?'right':'left'}else{g.translate(lx,f(lx,lo)-6);g.rotate(Math.atan(m));g.textAlign='center'}g.font='700 13px "Red Hat Text",sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,0,0);g.fillStyle=G.c;g.fillText(t,0,0);g.restore()}
- g.restore()}};
+  ch.$lab[k]=flat?[fx,fy,0,k===1?'right':'left',t]:[lx,f(lx,lo)-6,Math.atan(m),'center',t]}
+ g.restore()},
+ // labels go on top of the dots so a crowded lane can't hide them
+ afterDatasetsDraw(ch){if(!labels)return;const g=ch.ctx;for(const k of [1,2]){const L=ch.$lab?.[k];if(!L)continue;g.save();g.translate(L[0],L[1]);g.rotate(L[2]);g.textAlign=L[3];
+  g.font='700 13px "Red Hat Text",sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(L[4],0,0);g.fillStyle=GR[k].c;g.fillText(L[4],0,0);g.restore()}}};
 const decOf=r=>DEC.findIndex(d=>B[r[2]].m>=d[1]&&B[r[2]].m<d[2]);
 const major=c=>Number.isInteger(Math.round(Math.log10(c.tick.value)*1e6)/1e6)?'#e3e6ec':'transparent';
 function draw(){
