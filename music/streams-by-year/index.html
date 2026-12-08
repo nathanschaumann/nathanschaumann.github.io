@@ -33,6 +33,21 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .ctl+.ctl{margin-top:-4px}.ctl b{font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-right:2px}
 .lbl[aria-pressed=true]{color:#fff;border-color:var(--c);background:var(--c)}.lbl[aria-pressed=true] s{background:#fff;border-color:#fff}
 .lbl:focus-visible,.dec:focus-visible{outline:2px solid #e0115f;outline-offset:2px}
+.find{position:relative;margin:0 0 12px;max-width:460px;display:flex;align-items:center;gap:10px}
+.qw{position:relative;flex:1;display:flex}
+.find input{flex:1;width:100%;font:16px "Red Hat Text",sans-serif;min-height:44px;padding:0 40px 0 14px;border:1px solid #c9ceda;border-radius:10px;background:#fff;color:var(--ink)}
+.find input:focus{outline:2px solid #1F4E79;outline-offset:1px}
+.find input::-webkit-search-cancel-button{display:none}
+.qx{position:absolute;right:0;top:0;width:40px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.find.has .qx{display:block}.qx{display:none}
+#qn{color:var(--mute);font-size:14px;white-space:nowrap;position:absolute;left:calc(100% + 10px)}
+.find{max-width:460px}
+#qs{position:absolute;z-index:5;top:48px;left:0;right:0;margin:0;padding:4px 0;list-style:none;background:#fff;border:1px solid #c9ceda;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,.14);max-height:340px;overflow:auto}
+#qs button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 14px;font:15px/1.3 "Red Hat Text",sans-serif;color:var(--ink);cursor:pointer}
+#qs button small{display:block;color:var(--mute);font-size:13px}
+#qs button:hover,#qs button.on{background:#eef2f8}
+#qs .all{font-weight:500;color:#1F4E79}
+@media (max-width:600px){#qn{position:static}}
 #cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 .zh{color:var(--mute);font-size:13px;margin:6px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .zr{position:absolute;z-index:2;top:6px;right:16px;font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #c9ceda;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 1px 4px rgba(17,24,39,.12)}
@@ -51,6 +66,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
 </header>
 <main>
 <section class="card" aria-label="Total vs daily streams chart">
+<div class="find" id="find"><span class="qw"><input id="q" type="search" placeholder="Find a song or artist" autocomplete="off" spellcheck="false" aria-label="Find a song or artist" aria-controls="qs"><button class="qx" id="qx" aria-label="Clear search">×</button></span><span id="qn"></span><ul id="qs" hidden></ul></div>
 <div class="ctl" id="ctl"></div>
 <div class="ctl" id="lbls"></div>
 <div class="fig"><button class="zr" id="zout" hidden>Reset zoom</button><canvas id="c1" role="img" aria-label="Scatter plot of total streams against daily streams, one dot per song"></canvas></div>
@@ -93,7 +109,7 @@ function assignGroups(){
 // which group labels are on: only Christmas by default (Nathan, 2026-12-08); each reader's choice is remembered
 let lab=new Set([1]);try{const v=JSON.parse(localStorage.getItem('sby-lab')||'null');if(Array.isArray(v))lab=new Set(v)}catch(e){}
 // one lane per group: a least-squares line through its songs (in pixels), with dashed edges around 94% of them
-const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!lab.size)return;const g=ch.ctx,A=ch.chartArea,boxes=[];g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
+const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!lab.size||hit)return;const g=ch.ctx,A=ch.chartArea,boxes=[];g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
  g.font='700 13px "Red Hat Text",sans-serif';
  for(const k of Object.keys(GR).map(Number).filter(k=>lab.has(k))){const G=GR[k],sx=ch.scales.x,sy=ch.scales.y,Q=ch.data.datasets[0].data.filter(p=>p.r[6]===k&&p.x>=sx.min&&p.x<=sx.max&&p.y>=sy.min&&p.y<=sy.max).map(p=>[ch.scales.x.getPixelForValue(p.x),ch.scales.y.getPixelForValue(p.y)]),n=Q.length;if(n<5)continue;
   const mx=Q.reduce((s,q)=>s+q[0],0)/n,my=Q.reduce((s,q)=>s+q[1],0)/n,vx=Q.reduce((s,q)=>s+(q[0]-mx)**2,0);if(!vx)continue;
@@ -113,17 +129,53 @@ const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!lab.size)return;co
  // labels go on top of the dots so a crowded lane can't hide them
  afterDatasetsDraw(ch){const g=ch.ctx;for(const L of ch.$lab||[]){g.save();g.translate(L[0],L[1]);g.rotate(L[2]);g.textAlign='center';
   g.font='700 13px "Red Hat Text",sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(L[3],0,0);g.fillStyle=L[4];g.fillText(L[3],0,0);g.restore()}}};
+// Search (Nathan, 2026-12-08): type a song or artist; matching dots stay bright, the rest turn grey.
+// Up to 12 matches get their names written beside them. Accents, case and punctuation are ignored.
+let hit=null,zr=2.4,qi=-1;
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const qlab={id:'qlab',afterDatasetsDraw(ch){if(!hit||hit.size>12)return;const g=ch.ctx,A=ch.chartArea,xs=ch.scales.x,ys=ch.scales.y,used=[];g.save();g.font='700 13px "Red Hat Text",sans-serif';g.textBaseline='middle';
+ for(const r of [...hit].sort((a,b)=>b[4]-a[4])){const x=xs.getPixelForValue(r[3]),y=ys.getPixelForValue(r[4]);if(x<A.left||x>A.right||y<A.top||y>A.bottom)continue;
+  const t=clip(hit.size===1||new Set([...hit].map(q=>q[0])).size===1?r[1]:r[1]+' · '+r[0],40),w=g.measureText(t).width;let lx=x+9,ly=y;if(lx+w>A.right-2)lx=x-9-w;
+  while(used.some(u=>Math.abs(u[1]-ly)<15&&lx<u[0]+u[2]&&lx+w>u[0]))ly+=15;used.push([lx,ly,w]);
+  if(ly!==y){g.strokeStyle='#111827';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(lx<x?lx+w:lx,ly);g.stroke()}
+  g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,lx,ly);g.fillStyle='#111827';g.fillText(t,lx,ly)}g.restore()}};
+function search(text,pick){
+ if(!R||!c1)return;
+ const q=norm(text.trim());$('find').classList.toggle('has',!!text);
+ if(pick){hit=new Set([pick]);$('qn').textContent='';$('qs').hidden=true}
+ else if(q.length<2){hit=null;$('qn').textContent='';$('qs').hidden=true}
+ else{const m=R.filter(r=>norm(r[1]).includes(q)||norm(r[0]).includes(q)).sort((a,b)=>b[4]-a[4]);hit=new Set(m);
+  $('qn').textContent=m.length?m.length.toLocaleString()+(m.length===1?' song':' songs'):'No matches';
+  const top=m.slice(0,8);qi=-1;
+  $('qs').innerHTML=top.map((r,i)=>`<li><button data-pick="${R.indexOf(r)}">${esc(r[1])}<small>${esc(r[0])} · ${esc(B[r[2]].l)} · ${fmt(r[4])} a day</small></button></li>`).join('')+(m.length>1?`<li><button class="all" data-pick="-1">Show all ${m.length.toLocaleString()} on the chart</button></li>`:'');
+  $('qs').hidden=!m.length}
+ if(hit&&zoomed&&[...hit].every(r=>r[3]<c1.scales.x.min||r[3]>c1.scales.x.max||r[4]<c1.scales.y.min||r[4]>c1.scales.y.max))setZ(X0,X1,Y0,Y1);else draw();
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let qt;
+$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>search(e.target.value),120)});
+$('q').addEventListener('focus',()=>{if(hit&&hit.size>1&&$('qs').innerHTML)$('qs').hidden=false});
+$('q').addEventListener('keydown',e=>{const b=[...$('qs').querySelectorAll('button')];
+ if(e.key==='Escape'){$('q').value='';search('')}
+ else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&b.length&&!$('qs').hidden){e.preventDefault();qi=(qi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('on',i===qi));b[qi].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();if(qi>=0&&b[qi])b[qi].click();else $('qs').hidden=true}});
+$('qx').addEventListener('click',()=>{$('q').value='';search('');$('q').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');
+ if(b){const i=+b.dataset.pick;if(i>=0){$('q').value=R[i][1]+' · '+R[i][0];search($('q').value,R[i])}else $('qs').hidden=true;return}
+ if(!e.target.closest('#find'))$('qs').hidden=true});
 const decOf=r=>DEC.findIndex(d=>B[r[2]].m>=d[1]&&B[r[2]].m<d[2]);
 const major=c=>Number.isInteger(Math.round(Math.log10(c.tick.value)*1e6)/1e6)?'#e3e6ec':'transparent';
 function draw(){
- const rows=R.filter(r=>on.has(r[5]));
- $('cnt').textContent=rows.length.toLocaleString()+' songs';
- rows.sort((a,b)=>(a[6]>0)-(b[6]>0)); // labeled songs drawn on top
- const lb=r=>r[6]&&lab.has(r[6]);
- const data=rows.map(r=>({x:r[3],y:r[4],r})),col=rows.map(r=>rgba(yc(B[r[2]].m),lb(r)?.9:.55)),bc=rows.map(r=>lb(r)?GR[r[6]].c:'transparent'),bw=rows.map(r=>lb(r)?1.4:0);
- if(c1){const d=c1.data.datasets[0];d.data=data;d.pointBackgroundColor=col;d.pointBorderColor=bc;d.pointBorderWidth=bw;c1.update('none');return}
+ // a search shows its matches even when their decade is switched off, and greys out everything else
+ const rows=R.filter(r=>on.has(r[5])||(hit&&hit.has(r)));
+ $('cnt').textContent=R.filter(r=>on.has(r[5])).length.toLocaleString()+' songs';
+ rows.sort((a,b)=>hit?hit.has(a)-hit.has(b):(a[6]>0)-(b[6]>0)); // labeled (or found) songs drawn on top
+ const lb=r=>!hit&&r[6]&&lab.has(r[6]);
+ const data=rows.map(r=>({x:r[3],y:r[4],r})),col=rows.map(r=>hit?(hit.has(r)?rgba(yc(B[r[2]].m),1):'rgba(170,176,190,.22)'):rgba(yc(B[r[2]].m),lb(r)?.9:.55)),
+  bc=rows.map(r=>hit&&hit.has(r)?'#111827':lb(r)?GR[r[6]].c:'transparent'),bw=rows.map(r=>hit&&hit.has(r)?1.5:lb(r)?1.4:0),rad=rows.map(r=>hit&&hit.has(r)?Math.max(zr,hit.size<=30?5.5:4):zr);
+ if(c1){const d=c1.data.datasets[0];d.data=data;d.pointBackgroundColor=col;d.pointBorderColor=bc;d.pointBorderWidth=bw;d.pointRadius=rad;c1.update('none');return}
  const tk={color:'#5b6475',font:{size:12},callback:v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''},maxRotation:0,autoSkip:false};
- c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:2.4,pointHoverRadius:5}]},
+ c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes,qlab],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:rad,pointHoverRadius:6}]},
   options:{responsive:true,maintainAspectRatio:false,parsing:false,
    scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:true,text:'Total streams',color:'#5b6475'}},
            y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:true,text:'Daily streams',color:'#5b6475'}}},
@@ -156,8 +208,8 @@ function setZ(x0,x1,y0,y1){
  const span=Math.min(Math.log10(s.x.max/s.x.min),Math.log10(s.y.max/s.y.min));
  const cb=zoomed&&span<1.2?(v,i,a)=>i%Math.ceil(a.length/6)?'':fmt(v):(v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''});
  s.x.ticks.callback=cb;s.y.ticks.callback=cb;
- c1.data.datasets[0].pointRadius=zoomed?Math.min(5,2.4+1.6*(2-Math.min(2,span))):2.4;
- $('zout').hidden=!zoomed;c1.update('none');
+ zr=zoomed?Math.min(5,2.4+1.6*(2-Math.min(2,span))):2.4;
+ $('zout').hidden=!zoomed;draw();
 }
 const cv=$('c1'),pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!c1)return;const p=pos(e);box=[p[0],p[1],p[0],p[1]]});
