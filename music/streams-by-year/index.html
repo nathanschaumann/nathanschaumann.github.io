@@ -28,9 +28,10 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .dec[aria-pressed=true]{color:var(--ink);border-color:#c9ceda;background:#f6f7fa}
 .dec[aria-pressed=true] i{opacity:1}
 .lbl{font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--grid);background:#fff;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.lbl s{width:16px;height:9px;border-top:1.5px dashed var(--c);border-bottom:1.5px dashed var(--c);opacity:.35;text-decoration:none}
+.lbl s{width:12px;height:12px;border-radius:3px;border:2px solid var(--c);background:transparent}
+.lbl:hover{border-color:var(--c)}
 .ctl+.ctl{margin-top:-4px}.ctl b{font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-right:2px}
-.lbl[aria-pressed=true]{color:var(--ink);border-color:#c9ceda;background:#f6f7fa}.lbl[aria-pressed=true] s{opacity:1}
+.lbl[aria-pressed=true]{color:#fff;border-color:var(--c);background:var(--c)}.lbl[aria-pressed=true] s{background:#fff;border-color:#fff}
 .lbl:focus-visible,.dec:focus-visible{outline:2px solid #e0115f;outline-offset:2px}
 #cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 .zh{color:var(--mute);font-size:13px;margin:6px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
