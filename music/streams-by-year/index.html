@@ -34,7 +34,8 @@ main{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
 .all{font:500 13px "Red Hat Text",sans-serif;background:none;border:0;color:#1F4E79;cursor:pointer;padding:8px 4px;text-decoration:underline}
 #cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 .zh{color:var(--mute);font-size:13px;margin:6px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.zh .all{padding:4px}
+.zr{position:absolute;z-index:2;top:6px;right:16px;font:500 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #c9ceda;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 1px 4px rgba(17,24,39,.12)}
+.zr:hover{background:#f6f7fa}.zr:focus-visible{outline:2px solid #e0115f;outline-offset:2px}.zr[hidden]{display:none}
 .fig canvas{cursor:crosshair}
 .fig{position:relative;height:min(620px,72vh);min-height:360px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13px;color:var(--mute)}footer a{color:inherit}
@@ -50,8 +51,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;font-size:13p
 <main>
 <section class="card" aria-label="Total vs daily streams chart">
 <div class="ctl" id="ctl"></div>
-<div class="fig"><canvas id="c1" role="img" aria-label="Scatter plot of total streams against daily streams, one dot per song"></canvas></div>
-<p class="zh"><span id="zhint">Drag a box to zoom in (or pinch). Double-click to zoom back out.</span><button class="all" id="zout" hidden>Zoom out</button></p>
+<div class="fig"><button class="zr" id="zout" hidden>Reset zoom</button><canvas id="c1" role="img" aria-label="Scatter plot of total streams against daily streams, one dot per song"></canvas></div>
+<p class="zh"><span id="zhint">Drag a box to zoom in (or pinch). Double-click to zoom back out.</span></p>
 </section>
 </main>
 <footer>A song on two of kworb's pages (remasters, re-releases) is kept under its earliest year. The 2026 page also has older songs re-issued this year. Six songs are left out: kworb follows an old copy of each that Spotify has replaced, so their daily numbers are near zero.<span id="lblnote"></span></footer>
@@ -91,7 +92,7 @@ let labels=true;try{labels=localStorage.getItem('sby-labels')!=='off'}catch(e){}
 // one lane per group: a least-squares line through its songs (in pixels), with dashed edges around 94% of them
 const lanes={id:'lanes',beforeDatasetsDraw(ch){ch.$lab=[];if(!labels)return;const g=ch.ctx,A=ch.chartArea,boxes=[];g.save();g.beginPath();g.rect(A.left,A.top,A.width,A.height);g.clip();
  g.font='700 13px "Red Hat Text",sans-serif';
- for(const k of Object.keys(GR).map(Number)){const G=GR[k],Q=ch.data.datasets[0].data.filter(p=>p.r[6]===k).map(p=>[ch.scales.x.getPixelForValue(p.x),ch.scales.y.getPixelForValue(p.y)]),n=Q.length;if(n<5)continue;
+ for(const k of Object.keys(GR).map(Number)){const G=GR[k],sx=ch.scales.x,sy=ch.scales.y,Q=ch.data.datasets[0].data.filter(p=>p.r[6]===k&&p.x>=sx.min&&p.x<=sx.max&&p.y>=sy.min&&p.y<=sy.max).map(p=>[ch.scales.x.getPixelForValue(p.x),ch.scales.y.getPixelForValue(p.y)]),n=Q.length;if(n<5)continue;
   const mx=Q.reduce((s,q)=>s+q[0],0)/n,my=Q.reduce((s,q)=>s+q[1],0)/n,vx=Q.reduce((s,q)=>s+(q[0]-mx)**2,0);if(!vx)continue;
   const m=Q.reduce((s,q)=>s+(q[0]-mx)*(q[1]-my),0)/vx,res=Q.map(q=>q[1]-(my+m*(q[0]-mx))).sort((a,b)=>a-b),lo=res[Math.floor(n*.03)]-8,hi=res[Math.floor(n*.97)]+8;
   const x0=Math.min(...Q.map(q=>q[0]))-10,x1=Math.max(...Q.map(q=>q[0]))+10,f=(x,o)=>my+m*(x-mx)+o;
