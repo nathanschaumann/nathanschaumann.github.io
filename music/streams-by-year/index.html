@@ -79,7 +79,12 @@ function draw(){
   options:{responsive:true,maintainAspectRatio:false,parsing:false,
    scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:true,text:'Total streams',color:'#5b6475'}},
            y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:true,text:'Daily streams',color:'#5b6475'}}},
-   plugins:{legend:{display:false},tooltip:{callbacks:{title:()=>'',label:c=>{const r=c.raw.r;return[`${clip(r[1],60)} · ${clip(r[0],40)} · ${B[r[2]].l}`,`Total ${fmt(r[3])} · Daily ${fmt(r[4])}`]}}}}}});
+   plugins:{legend:{display:false},tooltip:{
+    // Crowded spot: show the 3 songs with the most daily streams, then "+N more here" (Nathan picked this from mockups, 2026-12-08).
+    filter:(it,i,all)=>{it.chart.$n=all.length;const top=[...all].sort((x,y)=>y.raw.y-x.raw.y).slice(0,3);return top.includes(it)},
+    itemSort:(a,b)=>b.raw.y-a.raw.y,
+    callbacks:{title:()=>'',label:c=>{const r=c.raw.r;return[`${clip(r[1],60)} · ${clip(r[0],40)} · ${B[r[2]].l}`,`Total ${fmt(r[3])} · Daily ${fmt(r[4])}`]},
+     afterBody:it=>{const n=it[0]?.chart.$n||0;return n>3?[`+ ${n-3} more here`]:[]}}}}}});
 }
 function controls(){
  const n=DEC.map((d,i)=>R.filter(r=>r[5]===i).length);
