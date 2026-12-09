@@ -70,7 +70,7 @@
   .mail-pop .addr { font-size: 15px; font-weight: 600; color: var(--ink); user-select: all; }
   .mail-pop .copy { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
   .mail-pop .copy:hover { border-color: var(--accent); }
-  .wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 0 32px; }
+  .wins { list-style: none; margin: 0; padding: 0; max-width: 820px; }   /* one column, newest first: two columns read ambiguously (Nathan, 2026-12-09) */
   .wins li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
   .wins li > div { flex: 1; min-width: 0; }
   .wthumb { position: relative; flex: 0 0 144px; height: 81px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; align-self: flex-start; }
