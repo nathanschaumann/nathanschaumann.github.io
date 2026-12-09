@@ -209,6 +209,13 @@ const qlab={id:'qlab',afterDatasetsDraw(ch){if(!hit||hit.size>12)return;const g=
   while(used.some(u=>Math.abs(u[1]-ly)<15&&lx<u[0]+u[2]&&lx+w>u[0]))ly+=15;used.push([lx,ly,w]);
   if(ly!==y){g.strokeStyle='#111827';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(lx<x?lx+w:lx,ly);g.stroke()}
   g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,lx,ly);g.fillStyle='#111827';g.fillText(t,lx,ly)}g.restore()}};
+// Edge songs (Nathan, 2026-12-09): a few songs at the edges of the cloud are always named, unless a search is showing its own names
+const EDGE=['The Weeknd|Blinding Lights','Mariah Carey|All I Want for Christmas Is You','Justice|Flower In A Hurricane','The Neighbourhood|Sweater Weather','James Hersey|Miss You'];
+const elab={id:'elab',afterDatasetsDraw(ch){if(hit||!R)return;const g=ch.ctx,A=ch.chartArea,xs=ch.scales.x,ys=ch.scales.y;g.save();g.font='700 12.5px "Red Hat Text",sans-serif';g.textBaseline='middle';
+ for(const r of R){if(!EDGE.includes(r[0]+'|'+r[1])||!on.has(r[5]))continue;const x=xs.getPixelForValue(r[3]),y=ys.getPixelForValue(r[4]);if(x<A.left||x>A.right||y<A.top||y>A.bottom)continue;
+  const t=r[1],w=g.measureText(t).width;let lx=x+9;if(lx+w>A.right-2)lx=x-9-w;const ly=Math.min(A.bottom-8,Math.max(A.top+8,y));
+  g.beginPath();g.arc(x,y,4,0,7);g.lineWidth=1.5;g.strokeStyle='#111827';g.stroke();
+  g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(t,lx,ly);g.fillStyle='#111827';g.fillText(t,lx,ly)}g.restore()}};
 function search(text,pick){
  if(!R||!c1)return;
  const q=norm(text.trim());$('find').classList.toggle('has',!!text);
@@ -245,7 +252,7 @@ function draw(){
   bc=rows.map(r=>hit&&hit.has(r)?'#111827':lb(r)?GR[r[6]].c:'transparent'),bw=rows.map(r=>hit&&hit.has(r)?1.5:lb(r)?1.4:0),rad=rows.map(r=>hit&&hit.has(r)?Math.max(zr,hit.size<=30?5.5:4):zr);
  if(c1){const d=c1.data.datasets[0];d.data=data;d.pointBackgroundColor=col;d.pointBorderColor=bc;d.pointBorderWidth=bw;d.pointRadius=rad;c1.update('none');return}
  const tk={color:'#5b6475',font:{size:12},callback:v=>{const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9?fmt(v):''},maxRotation:0,autoSkip:false};
- c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes,qlab],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:rad,pointHoverRadius:6}]},
+ c1=new Chart($('c1'),{type:'scatter',plugins:[zbox,lanes,qlab,elab],data:{datasets:[{data,pointBackgroundColor:col,pointBorderColor:bc,pointBorderWidth:bw,pointRadius:rad,pointHoverRadius:6}]},
   options:{responsive:true,maintainAspectRatio:false,parsing:false,
    scales:{x:{type:'logarithmic',min:X0,max:X1,grid:{color:major},ticks:tk,title:{display:!NAR.matches,text:'Total streams',color:'#5b6475'}},
            y:{type:'logarithmic',min:Y0,max:Y1,grid:{color:major},ticks:tk,title:{display:!NAR.matches,text:'Daily streams',color:'#5b6475'}}},
