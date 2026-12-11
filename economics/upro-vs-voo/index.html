@@ -57,6 +57,9 @@ button:hover{filter:brightness(1.12)}button:focus-visible,input:focus-visible{ou
 .box{position:relative;height:300px}
 .note{font-size:12px;color:var(--mute);margin:0}
 .tip{border-bottom:1px dotted var(--mute);cursor:help}
+.borrow-row{display:flex;align-items:center;gap:12px}.borrow-row label{flex:1;margin:0}
+button.ghost{background:transparent;color:var(--accent);min-height:26px;padding:0 12px}
+button.ghost:hover{background:var(--accent);color:#fff;filter:none}
 #tt{position:fixed;z-index:9;pointer-events:none;background:#3a3d44;color:#fff;font-size:12px;line-height:1.4;padding:6px 9px;border-radius:6px;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transition:opacity .08s}
 @media (min-width:1000px){
   body{overflow:hidden}
@@ -141,9 +144,10 @@ for (const c of CONTROLS) {
   d.querySelectorAll('.ticks span').forEach(s => s.addEventListener('click', () => { inp.value = s.dataset.i; inp.dispatchEvent(new Event('input')); }));
   paintControl(c);
 }
-{ const d=document.createElement('div'); d.className='ctl';
-  d.innerHTML=`<label>Borrowing cost <span class="tip" data-tip="To move 3x, UPRO borrows 2x its money through swaps with banks and pays interest on it: today's short-term rate (about ${RATE}%, ${RATE_ASOF}) plus a bank spread of about ${SPREAD}%. Twice that is ${(2*(RATE+SPREAD)).toFixed(1)}% a year. It isn't part of the fund's listed fee.">?</span><output id="o_borrow"></output></label>`;
-  host.appendChild(d); }
+{ const d=document.createElement('div'); d.className='ctl borrow-row';
+  d.innerHTML=`<label>Borrowing cost <output id="o_borrow" class="tip" data-tip="To move 3x, UPRO borrows 2x its money through swaps with banks and pays interest on it: today's short-term rate (about ${RATE}%, ${RATE_ASOF}) plus a bank spread of about ${SPREAD}%. Twice that is ${(2*(RATE+SPREAD)).toFixed(1)}% a year. It isn't part of the fund's listed fee."></output></label><button type="button" id="reset" class="ghost">Reset</button>`;
+  host.appendChild(d);
+  d.querySelector('button').addEventListener('click',()=>{ for(const c of CONTROLS){ state[c.key]=c.def; $('c_'+c.key).value=c.def; paintControl(c); } scheduleRun(); }); }
 function paintControl(c) {
   $('o_'+c.key).textContent = (c.out||c.fmt)(c.stops[state[c.key]]);
   const ob=$('o_borrow'); if(ob) ob.textContent=params().borrow?(params().borrow*100).toFixed(1)+'% a year':'0%';
