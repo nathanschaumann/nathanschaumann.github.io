@@ -243,14 +243,14 @@ show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
 addEventListener('popstate',function(){show(T[location.pathname]||'music');});})();
 </script>
-<script>/* card links: nschaumann.com/<tab>/#<card-title-slug> opens that tab, scrolls to the card and rings it; each card has a "Copy link" button for making one */
+<script>/* card links: nschaumann.com/<tab>/#<card-title-slug> opens that tab, scrolls to the card and rings it; each card's "Copy link" button copies nschaumann.com/c/<slug>/, a build.py page with that card's own link preview that forwards here */
 (function(){var P={music:'/',apps:'/games/',language:'/language-learning/',economics:'/economics/',tools:'/tools/',private:'/private/'};
 function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 var cards=[].slice.call(document.querySelectorAll('section[data-tab] .card'));
 var ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
 cards.forEach(function(c){var h=c.querySelector('h3');if(!h)return;var id=slug(h.textContent),tab=c.closest('section').dataset.tab;c.dataset.slug=id;
 var b=document.createElement('button');b.type='button';b.className='cl';b.innerHTML=ico+'<span>Copy link</span>';b.setAttribute('aria-label','Copy a link to '+h.textContent);
-b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var u='https://nschaumann.com'+P[tab]+'#'+id,l=b.querySelector('span');
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var u='https://nschaumann.com/c/'+id+'/',l=b.querySelector('span');
 (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){l.textContent='Copied'},function(){prompt('Copy this link:',u)}).then(function(){b.classList.add('done');setTimeout(function(){l.textContent='Copy link';b.classList.remove('done')},1600)});});
 c.appendChild(b);});
 function go(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var cur=document.documentElement.dataset.tab,m=cards.filter(function(c){return c.dataset.slug===id});if(!m.length)return;
