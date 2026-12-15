@@ -118,7 +118,7 @@
     <a href="/language-learning/" data-tab="language">Language Learning</a>
     <a href="/economics/" data-tab="economics">Economics</a>
     <a href="/tools/" data-tab="tools">Tools</a>
-    <a href="/private/" data-tab="private">Private</a>
+    <a href="/invite-only/" data-tab="private">Invite-Only</a>
   </nav>
 
   <main>
@@ -225,7 +225,7 @@
     </section>
 
     <section data-tab="private">
-      <h2>Private</h2>
+      <h2>Invite-Only</h2>
       <div class="grid">
         <div class="card"><div class="media"><img src="/images/nlla-stories.jpg" alt="" loading="lazy"></div><div class="body"><h3>Nathan's Language Learning App</h3><p>Learn Spanish from YouTube videos and short stories you can understand. Click any word to see what it means, then say the lines back in Output practice. It counts every word you take in. Invite only.</p><a class="go" href="https://nathanslanguagelearningapp.com" target="_blank" rel="noopener" aria-label="Open Nathan's Language Learning App">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/name-that-fellow.jpg" alt="" loading="lazy" style="object-position:27% 33%;transform-origin:27% 33%;scale:1.1"></div><div class="body"><h3>Name That Fellow</h3><p>A face-to-name quiz for learning a group's names quickly, with a scoreboard and no login.</p><a class="go" href="/name-that-fellow/" target="_blank" rel="noopener" aria-label="Open Name That Fellow">Open →</a></div></div>
@@ -244,15 +244,15 @@
   </main>
 
 </div>
-<script>/* tabs: each section has its own URL (/ = Music, /music/, /games/, /language-learning/, /economics/, /tools/, /private/); clicks switch without a reload */
-(function(){var T={'/':'music','/music/':'music','/games/':'apps','/language-learning/':'language','/economics/':'economics','/tools/':'tools','/private/':'private'},N={apps:'Games · Nathan Schaumann',music:'Nathan Schaumann',language:'Language Learning · Nathan Schaumann',economics:'Economics · Nathan Schaumann',tools:'Tools · Nathan Schaumann',private:'Private · Nathan Schaumann'};
+<script>/* tabs: each section has its own URL (/ = Music, /music/, /games/, /language-learning/, /economics/, /tools/, /invite-only/); clicks switch without a reload */
+(function(){var T={'/':'music','/music/':'music','/games/':'apps','/language-learning/':'language','/economics/':'economics','/tools/':'tools','/invite-only/':'private','/private/':'private'},N={apps:'Games · Nathan Schaumann',music:'Nathan Schaumann',language:'Language Learning · Nathan Schaumann',economics:'Economics · Nathan Schaumann',tools:'Tools · Nathan Schaumann',private:'Invite-Only · Nathan Schaumann'};
 function show(t){document.documentElement.dataset.tab=t;document.title=N[t];}
 show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
 addEventListener('popstate',function(){show(T[location.pathname]||'music');});})();
 </script>
 <script>/* card links: nschaumann.com/<tab>/#<card-title-slug> opens that tab, scrolls to the card and rings it; each card's "Copy link" button copies nschaumann.com/c/<slug>/, a build.py page with that card's own link preview that forwards here */
-(function(){var P={music:'/',apps:'/games/',language:'/language-learning/',economics:'/economics/',tools:'/tools/',private:'/private/'};
+(function(){var P={music:'/',apps:'/games/',language:'/language-learning/',economics:'/economics/',tools:'/tools/',private:'/invite-only/'};
 function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 var cards=[].slice.call(document.querySelectorAll('section[data-tab] .card'));
 var ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
