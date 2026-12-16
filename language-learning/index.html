@@ -14,91 +14,103 @@
 <meta property="og:image:width" content="1168">
 <meta property="og:image:height" content="657">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
+  /* "Program notes" look (Nathan picked it 2026-12-16 from the restyle mockups): serif name and headings, ruled rows instead of cards, black/grey only. Sections and their order are unchanged on purpose. */
   :root {
-    --bg: #f7f8fa;
-    --panel: #ffffff;
-    --border: #e2e5eb;
-    --ink: #1a1a1a;
-    --muted: #5b6270;
-    --accent: #1F4E79;
-    --accent-soft: rgba(31, 78, 121, 0.14);
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bg: #ffffff;
+    --ink: #1b1b1b;
+    --muted: #666;
+    --faint: #888;
+    --border: #e2e2e2;
+    --hl: #f4f1e8;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px; }
-  header { margin-bottom: 44px; }
-  h1 { font-size: clamp(28px, 5.2vw, 42px); font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
-  .links .ic { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--muted); text-decoration: none; }
-  .links .ic svg { width: 24px; height: 24px; }
-  .links .ic:hover, .links .ic:focus-visible { border-color: var(--accent); }
-  section { margin-bottom: 44px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: -12px 0 28px; }
-  .tabs a { padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 56px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin-bottom: 28px; }
+  h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 46px); font-weight: 600; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .links .ic { color: #555; text-decoration: none; border-bottom: 1px solid #ccc; padding-bottom: 1px; }
+  .links .ic:hover, .links .ic:focus-visible { color: var(--ink); border-color: var(--ink); }
+  .links button.ic { font: inherit; cursor: pointer; padding: 0 0 1px; background: none; border-width: 0 0 1px; }
+  .lede { font-family: var(--serif); font-size: 19px; line-height: 1.45; color: #444; margin: -16px 0 28px; }
+  section { margin-bottom: 48px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 2px 26px; border-top: 1px solid var(--ink); padding-top: 12px; margin: 0 0 36px; }
+  .tabs a { font-size: 15px; color: var(--faint); text-decoration: none; white-space: nowrap; padding: 2px 0; }
   .tabs a:hover { color: var(--ink); }
-  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="economics"] .tabs a[data-tab="economics"], html[data-tab="tools"] .tabs a[data-tab="tools"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--accent); border-bottom-color: var(--accent); }
+  html[data-tab="apps"] .tabs a[data-tab="apps"], html[data-tab="music"] .tabs a[data-tab="music"], html[data-tab="language"] .tabs a[data-tab="language"], html[data-tab="economics"] .tabs a[data-tab="economics"], html[data-tab="tools"] .tabs a[data-tab="tools"], html[data-tab="private"] .tabs a[data-tab="private"] { color: var(--ink); font-weight: 600; }
   html[data-tab="apps"] section:not([data-tab="apps"]), html[data-tab="music"] section:not([data-tab="music"]), html[data-tab="language"] section:not([data-tab="language"]), html[data-tab="economics"] section:not([data-tab="economics"]), html[data-tab="tools"] section:not([data-tab="tools"]), html[data-tab="private"] section:not([data-tab="private"]) { display: none; }
   section.featured h2 { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-  .card { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-  .card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-  .card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2b4a6b, #4a6f8f); }
+  h2 { font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.2; margin: 0 0 12px; }
+  .grid { border-top: 1px solid var(--border); }
+  .card { position: relative; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 22px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .card:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #2b2b2b; }
   .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .media .ph { font-size: 52px; font-weight: 800; color: rgba(255,255,255,.85); }
-  .media .play { position: absolute; width: 56px; height: 40px; border-radius: 10px; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; }
-  .media .play::after { content: ""; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
-  .body { padding: 16px 20px 18px; display: flex; flex-direction: column; flex: 1; }
-  h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
-  .body p { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
-  .go { margin-top: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .go:hover { text-decoration: underline; }
+  .media .play, .wthumb .play { position: absolute; width: 30px; height: 21px; border-radius: 5px; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+  .media .play::after, .wthumb .play::after { content: ""; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 2px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; }
+  h3 { grid-column: 1; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.25; margin: 0 0 3px; }
+  .body p { grid-column: 1; color: var(--muted); font-size: 15px; margin: 0; max-width: 68ch; }
+  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .go { grid-column: 2; grid-row: 1 / span 2; font-size: 13px; color: var(--faint); text-decoration: none; white-space: nowrap; transition: opacity .15s; }
   .go::after { content: ""; position: absolute; inset: 0; }
   .go:focus-visible { outline: none; }
   .more { margin: 16px 0 0; font-size: 15px; }
-  .more a { color: var(--accent); font-weight: 600; }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
-  .links button.ic { font: inherit; cursor: pointer; padding: 0; }
+  .more a { color: var(--ink); font-weight: 600; }
   .links .mail { position: relative; }
-  .mail-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); white-space: nowrap; }
+  .mail-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; background: var(--bg); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,.1); white-space: nowrap; }
   .mail-pop[hidden] { display: none; }
   .mail-pop .addr { font-size: 15px; font-weight: 600; color: var(--ink); user-select: all; }
-  .mail-pop .copy { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
-  .mail-pop .copy:hover { border-color: var(--accent); }
-  .wins { list-style: none; margin: 0; padding: 0; max-width: 820px; }   /* one column, newest first: two columns read ambiguously (Nathan, 2026-12-09) */
+  .mail-pop .copy { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: none; border: 1px solid #ccc; padding: 5px 10px; cursor: pointer; }
+  .mail-pop .copy:hover { border-color: var(--ink); }
+  .wins { list-style: none; margin: 0; padding: 0; max-width: 820px; border-top: 1px solid var(--border); }   /* one column, newest first: two columns read ambiguously (Nathan, 2026-12-09) */
   .wins li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
   .wins li > div { flex: 1; min-width: 0; }
-  .wthumb { position: relative; flex: 0 0 144px; height: 81px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; align-self: flex-start; }
+  .wins b { font-weight: 600; }
+  .wthumb { position: relative; flex: 0 0 136px; height: 77px; overflow: hidden; display: flex; align-items: center; justify-content: center; align-self: flex-start; }
   .wthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .wthumb .play { position: absolute; width: 36px; height: 26px; border-radius: 7px; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; }
-  .wthumb .play::after { content: ""; border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
-  .wthumb:hover { border-color: var(--accent); }
-  @media (max-width: 520px) { .wthumb { flex-basis: 104px; height: 59px; } }
-  .wins .yr { white-space: nowrap; flex: 0 0 86px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wthumb:hover img { opacity: .85; }
+  .wins .yr { white-space: nowrap; flex: 0 0 86px; color: var(--faint); font-variant-numeric: tabular-nums; }
   .nt { color: var(--muted); font-size: 14px; }
-  .wins .vid, .rep a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .wins .vid, .rep a { color: var(--ink); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; }
   .wins .vid { font-size: 13px; white-space: nowrap; }
-  .wins .vid:hover, .rep a:hover { text-decoration: underline; }
+  .wins .vid:hover, .rep a:hover { text-decoration-color: var(--ink); }
   .rep-intro { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
-  .rep-collab { font-size: 15px; margin: 30px 0 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--accent); }
-  .rep-h { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 30px 0 10px; padding: 2px 0 2px 10px; border-left: 3px solid var(--accent); }   /* must not look like the bold composer names (Nathan, 2026-12-09) */
+  .rep-collab { font-size: 15px; margin: 30px 0 0; }
+  .rep-h { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); margin: 30px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }   /* must not look like the bold composer names (Nathan, 2026-12-09) */
   .rep { margin: 0; padding: 0; list-style: none; columns: 2 380px; column-gap: 40px; font-size: 15px; }
   .rep li { break-inside: avoid; padding: 4px 0; }
-  .card.hl { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 8px 24px rgba(0,0,0,.08); animation: hl 1.2s ease 2; }   /* card named in the link's #part */
-  @keyframes hl { 50% { box-shadow: 0 0 0 10px var(--accent-soft), 0 8px 24px rgba(0,0,0,.08); } }
-  .cl { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--panel); border: 1px solid var(--border); border-radius: 7px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .rep b { font-weight: 600; }
+  .card.hl { background: var(--hl); box-shadow: 0 0 0 12px var(--hl); animation: hl 1.2s ease 2; }   /* card named in the link's #part */
+  @keyframes hl { 50% { background: #ebe5d2; box-shadow: 0 0 0 12px #ebe5d2; } }
+  .cl { position: absolute; top: 50%; right: 0; translate: 0 -50%; z-index: 2; display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid #ccc; cursor: pointer; opacity: 0; transition: opacity .15s; }
   .cl svg { width: 14px; height: 14px; }
   .card:hover .cl, .cl:focus-visible, .cl.done { opacity: 1; }
-  .cl:hover { border-color: var(--accent); }
-  @media (hover: none) { .cl { opacity: .9; } }
-  @media (max-width: 600px) { .wrap { padding: 32px 16px; } header { margin-bottom: 32px; } }
-  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  .card:hover .go { opacity: 0; }
+  .cl:hover { border-color: var(--ink); }
+  @media (max-width: 600px) {
+    .wrap { padding: 32px 16px; }
+    .card { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .body { display: block; }
+    h3 { font-size: 17px; }
+    .body p { font-size: 14px; }
+    .go { display: inline-block; margin-top: 4px; }
+    .card:hover .go { opacity: 1; }
+    .cl { top: 18px; left: 4px; right: auto; translate: none; height: 26px; width: 26px; padding: 0; justify-content: center; }
+    .cl span { display: none; }
+    .wthumb { flex-basis: 104px; height: 59px; }
+  }
+  @media (hover: none) { .cl { opacity: .9; } .card:hover .go { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .card.hl { animation: none; } }
 </style>
 </head>
 <body>
@@ -106,12 +118,13 @@
   <header>
     <h1>Nathan Schaumann</h1>
     <ul class="links">
-      <li><a class="ic" href="https://www.linkedin.com/in/nathan-schaumann" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
-      <li><a class="ic" href="https://www.youtube.com/@nathanschaumann" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
-      <li class="mail"><button type="button" class="ic" id="mailBtn" aria-label="Email address" title="Email" aria-expanded="false" aria-controls="mailPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></button><div class="mail-pop" id="mailPop" role="dialog" aria-label="Email address" hidden><span class="addr">nathanschaumann@gmail.com</span><button type="button" class="copy" id="mailCopy">Copy</button></div></li>
-      <li><a class="ic resume" href="/resume/" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></a></li>
+      <li><a class="ic" href="https://www.linkedin.com/in/nathan-schaumann" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a></li>
+      <li><a class="ic" href="https://www.youtube.com/@nathanschaumann" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">YouTube</a></li>
+      <li class="mail"><button type="button" class="ic" id="mailBtn" aria-label="Email address" title="Email" aria-expanded="false" aria-controls="mailPop">Email</button><div class="mail-pop" id="mailPop" role="dialog" aria-label="Email address" hidden><span class="addr">nathanschaumann@gmail.com</span><button type="button" class="copy" id="mailCopy">Copy</button></div></li>
+      <li><a class="ic resume" href="/resume/" target="_blank" rel="noopener" aria-label="Resume" title="Resume">Resume</a></li>
     </ul>
   </header>
+  <p class="lede">Pianist. Language-learning enthusiast. I also vibecode things.</p>
   <nav class="tabs" aria-label="Sections">
     <a href="/" data-tab="music">Music</a>
     <a href="/games/" data-tab="apps">Games</a>
