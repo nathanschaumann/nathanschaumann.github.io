@@ -107,3 +107,10 @@ for m in re.finditer(r'<h3>(.*?)</h3>', src):
     (d / "index.html").write_text(CARD.format(title=html.escape(title), desc=html.escape(desc), img=html.escape(img),
                                               slug=slug, dest=html.escape(dest), js=json.dumps(dest)))
 print(f"wrote {len(seen)} card share pages")
+
+# Renamed cards keep their old share links working: the old /c/<slug>/ gets a copy of the new card's page (Dec 17 2026)
+OLD_SLUGS = {"youtube-focus": "focus-hide-youtube-distractions", "speed": "speed-video-speed-keys"}
+for old, new in OLD_SLUGS.items():
+    if new in seen and old not in seen:
+        (cdir / old).mkdir(parents=True)
+        shutil.copy(cdir / new / "index.html", cdir / old / "index.html")
