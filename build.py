@@ -109,7 +109,7 @@ for m in re.finditer(r'<h3>(.*?)</h3>', src):
 print(f"wrote {len(seen)} card share pages")
 
 # Renamed cards keep their old share links working: the old /c/<slug>/ gets a copy of the new card's page (Dec 17 2026)
-OLD_SLUGS = {"youtube-focus": "focus-hide-youtube-distractions", "speed": "speed-video-speed-keys"}
+OLD_SLUGS = {"name-that-fellow": "name-that-face-sandbox-fellowship", "youtube-focus": "focus-hide-youtube-distractions", "speed": "speed-video-speed-keys"}
 for old, new in OLD_SLUGS.items():
     if new in seen and old not in seen:
         (cdir / old).mkdir(parents=True)
