@@ -10,5 +10,5 @@ Short links for resumes, e.g. `nschaumann.com/tests` -> the proficiency tests. T
 Section tabs (2026-12-02; Music made the default 2026-12-07): `/` = Music (also `/music/`), `/games/`, `/language-learning/` (old `/projects/` redirects there), `/economics/`, `/tools/`, `/private/` are one page. Edit only `index.html`, then run
 `python3 build.py`, which rewrites the tab copies (they differ only in the starting tab, title and canonical URL).
 
-`/passages/` is a personal piano passage recorder (home screen web app, not linked from the home page). Clips stay in the phone's
+`/passages/` is a personal piano passage recorder (home screen web app, card on the Invite-Only tab). Clips stay in the phone's
 IndexedDB, never in this repo. `build.py` doesn't touch it.
