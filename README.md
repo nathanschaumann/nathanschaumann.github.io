@@ -11,4 +11,4 @@ Section tabs (2026-12-02; Music made the default 2026-12-07): `/` = Music (also 
 `python3 build.py`, which rewrites the tab copies (they differ only in the starting tab, title and canonical URL).
 
 `/passages/` is a personal piano passage recorder (home screen web app, card on the Invite-Only tab). Clips stay in the phone's
-IndexedDB, never in this repo. `build.py` doesn't touch it.
+IndexedDB and, once connected in its Storage panel, in a private repo; never in this one. `build.py` doesn't touch it.
