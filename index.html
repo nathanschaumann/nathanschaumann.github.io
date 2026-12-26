@@ -95,8 +95,8 @@
   .rep b { font-weight: 600; }
   .card.hl { background: var(--hl); box-shadow: 0 0 0 12px var(--hl); animation: hl 1.2s ease 2; }   /* card named in the link's #part */
   @keyframes hl { 50% { background: #ebe5d2; box-shadow: 0 0 0 12px #ebe5d2; } }
-  .cl { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid #ccc; cursor: pointer; opacity: 0; transition: opacity .15s; }
-  .cl svg { width: 14px; height: 14px; }
+  .cl { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; color: var(--ink); background: var(--bg); border: 1px solid #ccc; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .cl svg { width: 15px; height: 15px; }
   .card:hover .cl, .cl:focus-visible, .cl.done { opacity: 1; }
   .cl:hover { border-color: var(--ink); }
   @media (max-width: 600px) {
@@ -260,15 +260,16 @@ show(T[location.pathname]||document.documentElement.dataset.tab);
 document.querySelectorAll('.tabs a').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));show(a.dataset.tab);});});
 addEventListener('popstate',function(){show(T[location.pathname]||'music');});})();
 </script>
-<script>/* card links: nschaumann.com/<tab>/#<card-title-slug> opens that tab, scrolls to the card and rings it; each card's "Copy link" button copies nschaumann.com/c/<slug>/, a build.py page with that card's own link preview that forwards here */
+<script>/* card links: nschaumann.com/<tab>/#<card-title-slug> opens that tab, scrolls to the card and rings it; each card's link-icon button copies nschaumann.com/c/<slug>/, a build.py page with that card's own link preview that forwards here */
 (function(){var P={music:'/',apps:'/games/',language:'/language-learning/',economics:'/economics/',tools:'/tools/',private:'/invite-only/'};
 function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 var cards=[].slice.call(document.querySelectorAll('section[data-tab] .card'));
 var ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+var ok=ico.replace(/<path.*(?=<\/svg>)/,'<path d="M5 12.5l4.5 4.5L19 7"/>');   // a check mark for a moment after copying
 cards.forEach(function(c){var h=c.querySelector('h3');if(!h)return;var id=slug(h.textContent),tab=c.closest('section').dataset.tab;c.dataset.slug=id;
-var b=document.createElement('button');b.type='button';b.className='cl';b.innerHTML=ico+'<span>Copy link</span>';b.setAttribute('aria-label','Copy a link to '+h.textContent);
-b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var u='https://nschaumann.com/c/'+id+'/',l=b.querySelector('span');
-(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){l.textContent='Copied'},function(){prompt('Copy this link:',u)}).then(function(){b.classList.add('done');setTimeout(function(){l.textContent='Copy link';b.classList.remove('done')},1600)});});
+var b=document.createElement('button');b.type='button';b.className='cl';b.innerHTML=ico;b.setAttribute('aria-label','Copy a link to '+h.textContent);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var u='https://nschaumann.com/c/'+id+'/';
+(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.innerHTML=ok;b.classList.add('done');setTimeout(function(){b.innerHTML=ico;b.classList.remove('done')},1600)},function(){prompt('Copy this link:',u)});});
 c.appendChild(b);});
 function go(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var cur=document.documentElement.dataset.tab,m=cards.filter(function(c){return c.dataset.slug===id});if(!m.length)return;
 var c=m.filter(function(c){return c.closest('section').dataset.tab===cur})[0]||m[0],tab=c.closest('section').dataset.tab;
