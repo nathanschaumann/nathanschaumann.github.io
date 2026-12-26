@@ -67,6 +67,10 @@
   .go { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .go::after { content: ""; position: absolute; inset: 0; }
   .go:focus-visible { outline: none; }
+  .links { margin-top: auto; display: flex; align-items: center; gap: 18px; }   /* a card with a second link */
+  .links .go { margin-top: 0; }
+  .app { position: relative; z-index: 1; font-size: 13px; font-weight: 600; line-height: 1; color: var(--ink); background: var(--bg); text-decoration: none; white-space: nowrap; border: 1px solid #ccc; padding: 8px 11px; }
+  .app:hover, .app:focus-visible { border-color: var(--ink); outline: none; }
   .more { margin: 16px 0 0; font-size: 15px; }
   .more a { color: var(--ink); font-weight: 600; }
   .links .mail { position: relative; }
@@ -207,7 +211,7 @@
     <section data-tab="language">
       <h2>Language Learning</h2>
       <div class="grid">
-        <div class="card"><div class="media"><img src="/images/nlla-stories.jpg" alt="" loading="lazy"></div><div class="body"><h3>MonkeyC</h3><p>Learn Spanish, Portuguese, French, Italian, German, Russian, Finnish or Lithuanian from YouTube videos and short stories you can understand. Click any word to see what it means, then say the lines back in Output practice. It counts every word you take in.</p><a class="go" href="https://nathanslanguagelearningapp.com" target="_blank" rel="noopener" aria-label="Open MonkeyC">Open →</a></div></div>
+        <div class="card"><div class="media"><img src="/images/nlla-stories.jpg" alt="" loading="lazy"></div><div class="body"><h3>MonkeyC</h3><p>Learn Spanish, Portuguese, French, Italian, German, Russian, Finnish or Lithuanian from YouTube videos and short stories you can understand. Click any word to see what it means, then say the lines back in Output practice. It counts every word you take in.</p><div class="links"><a class="go" href="https://nathanslanguagelearningapp.com" target="_blank" rel="noopener" aria-label="Open MonkeyC">Open →</a><a class="app" href="https://apps.apple.com/us/app/monkeyc/id6851353270" target="_blank" rel="noopener">Get the iPhone app</a></div></div></div>
         <div class="card"><div class="media"><img src="/images/input-output-planner.jpg?v=2" alt="" loading="lazy"></div><div class="body"><h3>How Long To Learn a Language?</h3><p>How many months until you can understand, or speak, a language.</p><a class="go" href="https://nathanslanguagelearningapp.com/howlong/" target="_blank" rel="noopener" aria-label="Open How Long To Learn a Language?">Open →</a></div></div>
         <div class="card"><div class="media"><img src="https://vocab.nathanslanguagelearningapp.com/og.png?v=2" alt="" loading="lazy"></div><div class="body"><h3>Vocabulary size test</h3><p>A native speaker knows about 20,000 words. A beginner knows a few hundred. How many do you know? A 10-minute test in Spanish, Portuguese, Russian or French.</p><a class="go" href="https://vocab.nathanslanguagelearningapp.com/" target="_blank" rel="noopener" aria-label="Open the vocabulary size test">Open →</a></div></div>
         <div class="card"><div class="media"><img src="/images/pinyin.jpg?v=2" alt="" loading="lazy"></div><div class="body"><h3>3-way Chinese translator</h3><p>Like Google Translate, but three at a time: English, Pinyin, and Chinese characters.</p><a class="go" href="https://nathanslanguagelearningapp.com/chinese-translator/" target="_blank" rel="noopener" aria-label="Open 3-way Chinese translator">Open →</a></div></div>
