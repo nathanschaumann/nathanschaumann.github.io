@@ -80,7 +80,7 @@ dialog p{margin:0 0 6px;color:var(--soft);font-size:16px}
 <main>
   <div class="note" id="install" hidden><p><b>Add this to your home screen before you record.</b> Tap Share, then Add to Home Screen, and open it from there. Clips recorded here in the browser won't appear in the home screen app.</p></div>
   <div class="note" id="problem" role="alert" hidden><p></p><button>Dismiss</button></div>
-  <div id="empty" hidden><p>Tap record, play a hard passage to its end, and name it. The first 5 seconds are kept as a reminder, and it will be here when you sit down to practice.</p></div>
+  <div id="empty" hidden><p>Tap record, play a hard passage to its end, and name it. The first 5 seconds of playing are kept as a reminder, and it will be here when you sit down to practice.</p></div>
   <div id="sort" role="group" aria-label="Sort" hidden><button data-by="new">Newest</button><button data-by="piece">By piece</button><button data-by="length">Length</button></div>
   <ul id="list"></ul>
 </main>
@@ -392,7 +392,58 @@ $("del").onclick = guard(async () => {
   toast("Deleted " + (c.name || "recording"), guard(async () => { revive(c); await put(c); clips.push(c); render(); syncSoon(); }));
 });
 
+/* ---- finding the first note ----
+   Works on loudness in dB for each 50 ms. Playing starts at the first frame well above the room's own noise
+   that is followed by mostly loud frames, so a knock on the piano or a tap on the phone doesn't count.
+   Returns a frame number, or -1 if no playing is found. */
+const FRAME = .05;
+const firstNote = (db, whole) => {
+  const need = 30; // frames looked at after the start: 1.5 s
+  if (!whole && db.length < need) return -1;
+  const quiet = [...db].sort((a, b) => a - b).slice(0, 6);
+  const floor = Math.max(-75, quiet.reduce((a, b) => a + b, 0) / quiet.length);
+  if (floor > -52) return 0; // no silence to remove, or a room too noisy to tell
+  const loud = floor + 18;
+  for (let i = 0; i < db.length; i++) {
+    if (db[i] <= loud) continue;
+    const next = db.slice(i, i + need);
+    if (!whole && next.length < need) return -1;
+    if (next.filter(x => x > loud).length < next.length / 2) continue;
+    for (let k = 0; k < 2 && i && db[i - 1] > floor + 9; k++) i--; // a soft attack
+    return i;
+  }
+  return -1;
+};
+const loudness = x => {
+  let e = 0;
+  for (const v of x) e += v * v;
+  return 10 * Math.log10(e / x.length + 1e-12);
+};
+// The kept sound: up to KEEP seconds from the first note, as a WAV. Browsers can't cut the start off an M4A.
+const RATE = 24000;
+const trim = async data => {
+  const buf = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(data); // also converts to RATE
+  const x = new Float32Array(buf.length);
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) buf.getChannelData(ch).forEach((v, i) => x[i] += v / buf.numberOfChannels);
+  const n = RATE * FRAME, db = [];
+  for (let i = 0; i + n <= x.length; i += n) db.push(loudness(x.subarray(i, i + n)));
+  const from = Math.max(0, firstNote(db, true) * FRAME - .05); // a little room, so the first note isn't clipped
+  const y = x.slice(Math.round(from * RATE), Math.round((from + KEEP) * RATE));
+  if (!y.length) throw new Error("No sound to keep");
+  const peaks = [];
+  for (let i = 0; i < y.length; i += n) peaks.push(Math.round(y.subarray(i, i + n).reduce((m, v) => Math.max(m, Math.abs(v)), 0) * 1000) / 1000);
+  const v = new DataView(new ArrayBuffer(44 + y.length * 2)), text = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  text(0, "RIFF"); v.setUint32(4, 36 + y.length * 2, true); text(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); // 16-bit mono
+  v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  text(36, "data"); v.setUint32(40, y.length * 2, true);
+  const fade = RATE / 100; // 10 ms, against clicks
+  y.forEach((a, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, a * Math.min(1, i / fade, (y.length - 1 - i) / fade))) * 32767, true));
+  return { data: v.buffer, type: "audio/wav", len: y.length / RATE, from, peaks };
+};
+
 /* ---- recording ---- */
+const WAIT = 180; // seconds to listen for a first note before keeping whatever there is
 let rec = null, busy = false;
 const micError = e => ({
   NotAllowedError: "The microphone is blocked. Allow it when the phone asks. If it doesn't ask, close the app fully and open it again.",
@@ -414,12 +465,12 @@ const start = async () => {
     const an = ctx.createAnalyser();
     an.fftSize = 2048;
     ctx.createMediaStreamSource(stream).connect(an);
-    const chunks = [], peaks = [], buf = new Float32Array(an.fftSize);
+    const chunks = [], peaks = [], db = [], buf = new Float32Array(an.fftSize);
     mr.ondataavailable = e => e.data.size && chunks.push(e.data);
     const ended = new Promise(ok => mr.onstop = ok);
     mr.start();
     const t0 = performance.now();
-    const r = rec = { mr, stream, ctx, chunks, peaks, ended, t0, len: 0 };
+    const r = rec = { mr, stream, ctx, chunks, peaks, ended, t0, len: 0, from: -1 };
     // Ends the sound and turns the microphone off. The timer keeps going.
     r.cut = () => {
       if (r.len) return;
@@ -434,16 +485,21 @@ const start = async () => {
     navigator.wakeLock?.request("screen").then(l => { if (rec === r) r.lock = l; else l.release(); }).catch(console.warn);
     r.timer = setInterval(() => {
       const s = (performance.now() - t0) / 1000;
-      $("hint").textContent = time(s) + (r.len ? "  Sound saved. Tap when the passage ends" : "  Tap when the passage ends");
+      $("hint").textContent = r.from < 0 && !r.len ? "Listening for your first note" : time(s - Math.max(0, r.from)) + (r.len ? "  Sound saved. Tap when the passage ends" : "  Tap when the passage ends");
       if (s >= MAX) return finish();
       if (r.len) return;
       an.getFloatTimeDomainData(buf);
       let p = 0;
       for (const v of buf) p = Math.max(p, Math.abs(v));
       peaks.push(Math.round(p * 1000) / 1000);
-      const filled = Math.min(1, s / KEEP), slots = Math.max(1, Math.round(60 * filled));
-      drawWave($("live"), [...few(peaks, slots), ...Array(60 - slots).fill(0)], filled, 60);
-      if (s >= KEEP) r.cut();
+      db.push(loudness(buf));
+      if (r.from < 0) {
+        const i = firstNote(db);
+        if (i >= 0) r.from = s * i / db.length;
+      }
+      const recent = peaks.slice(-60);
+      drawWave($("live"), [...recent, ...Array(60 - recent.length).fill(0)], r.from < 0 ? 0 : 1, 60);
+      if (r.from >= 0 ? s >= r.from + KEEP + .5 : s >= WAIT) r.cut();
     }, 50);
     stream.getAudioTracks()[0].onended = () => finish(); // a phone call can take the microphone
   } catch (e) {
@@ -462,7 +518,7 @@ const finish = guard(async () => {
   rec = null;
   busy = true;
   clearInterval(r.timer);
-  const dur = (performance.now() - r.t0) / 1000;
+  let dur = (performance.now() - r.t0) / 1000;
   try {
     r.cut();
     await r.done;
@@ -477,14 +533,20 @@ const finish = guard(async () => {
   }
   const blob = new Blob(r.chunks, { type: r.mr.mimeType || r.chunks[0]?.type || "audio/mp4" });
   if (!blob.size) return problem("The phone didn't deliver any sound. Close the app fully, open it again and re-record.");
+  const raw = await blob.arrayBuffer();
+  let sound = { data: raw, type: blob.type, len: r.len, peaks: r.peaks };
+  try {
+    sound = await trim(raw.slice(0)); // decoding empties the buffer it is given
+    dur = Math.max(sound.len, dur - sound.from);
+  } catch (e) { console.error(e); } // then the recording is kept as it is
   // Saved before it is named, so closing the app at the naming step loses nothing.
-  const clip = { id: crypto.randomUUID(), name: "", at: Date.now(), dur, len: Math.min(r.len, dur), type: blob.type, data: await blob.arrayBuffer(), peaks: r.peaks, v: 1 };
+  const clip = { id: crypto.randomUUID(), name: "", at: Date.now(), dur, len: Math.min(sound.len, dur), type: sound.type, data: sound.data, peaks: sound.peaks, v: 1 };
   await put(clip);
   clips.push(clip);
   render();
   openEdit(clip, true);
   navigator.storage?.persist?.().catch(() => {});
-  if (Math.max(0, ...r.peaks) < .002) problem("That clip looks silent. Tap Listen to check it.");
+  if (sound.peaks.every(x => x < .002)) problem("That clip looks silent. Tap Listen to check it.");
 });
 
 $("rec").onclick = async () => {
@@ -548,7 +610,7 @@ $("file").onchange = async () => {
 
 /* ---- GitHub: the main copy of the clips ----
    passages.json  {rev, clips: [{id, name, at, dur, len, type, peaks, file}]}  the list
-   clips/<id>.m4a                                                        the sound
+   clips/<id>.wav (.m4a before the start was trimmed)                    the sound
    Requests run one at a time, because GitHub refuses overlapping commits. rev goes up by one with every
    save of the list, so an old cached list can be told from a new one and never removes clips here. */
 const blank = { repo: "", key: "", rev: 0, gone: {} }; // gone: deletions still to send, id -> file
@@ -556,7 +618,7 @@ let gh = { ...blank }, loaded = false, state = "", syncing = null, syncTimer;
 try { gh = { ...gh, ...JSON.parse(localStorage.getItem("passages.github")) }; } catch {}
 const setGh = x => { gh = { ...gh, ...x }; localStorage.setItem("passages.github", JSON.stringify(gh)); };
 const revive = c => { const gone = { ...gh.gone }; delete gone[c.id]; if (gh.repo) setGh({ gone }); delete c.saved; };
-const fileOf = c => "clips/" + c.id + (c.type.includes("webm") ? ".webm" : ".m4a");
+const fileOf = c => "clips/" + c.id + (c.type.includes("wav") ? ".wav" : c.type.includes("webm") ? ".webm" : ".m4a");
 const waiting = () => clips.filter(c => c.saved !== (c.v || 1)).length + Object.keys(gh.gone).length;
 const menuError = t => { $("menuErr").textContent = t; $("menuErr").hidden = !t; };
 const showGh = () => {
@@ -597,6 +659,7 @@ const readList = async cfg => {
 };
 const runSync = async () => {
   const cfg = gh, stale = () => { if (gh.repo !== cfg.repo || gh.key !== cfg.key) throw Object.assign(new Error("Storage changed"), { code: "changed" }); };
+  const download = t => api(cfg, "/contents/" + t.file.split("/").map(encodeURIComponent).join("/"), { raw: true });
   for (const c of [...clips]) { // sounds first, so the list never names a missing file
     if (c.saved || !clips.includes(c)) continue;
     try { await api(cfg, "/contents/" + fileOf(c), { method: "PUT", body: { message: "Add recording", content: await toB64(c.data) } }); }
@@ -613,7 +676,7 @@ const runSync = async () => {
     gone = { ...gh.gone };
     if (!sent.size && !list.clips.some(c => c.id in gone)) break;
     const byId = new Map(list.clips.map(c => [c.id, c]));
-    for (const c of sent.keys()) byId.set(c.id, { id: c.id, name: c.name, at: c.at, dur: c.dur, len: soundOf(c), type: c.type, peaks: few(c.peaks), file: fileOf(c) });
+    for (const c of sent.keys()) byId.set(c.id, c.saved && byId.has(c.id) ? { ...byId.get(c.id), name: c.name } : { id: c.id, name: c.name, at: c.at, dur: c.dur, len: soundOf(c), type: c.type, peaks: few(c.peaks), file: fileOf(c) });
     for (const id in gone) byId.delete(id);
     list.clips = [...byId.values()].sort((a, b) => b.at - a.at);
     list.rev++;
@@ -632,11 +695,19 @@ const runSync = async () => {
     const t = there.get(c.id);
     if (c.saved !== (c.v || 1) || editing === c) continue;
     if (!t) { if (playing === c.id) stopPlay(); clips = clips.filter(x => x !== c); await remove(c.id); }
-    else if (t.name !== c.name) { c.name = String(t.name); await put(c); }
+    else {
+      const cut = t.dur !== c.dur || (t.len || t.dur) !== soundOf(c); // the sound was shortened on GitHub
+      if (!cut && t.name === c.name) continue;
+      const data = cut ? await download(t) : c.data;
+      stale();
+      if (!clips.includes(c) || c.saved !== (c.v || 1)) continue;
+      Object.assign(c, { name: String(t.name), data }, cut && { dur: +t.dur, len: +t.len || +t.dur, type: String(t.type), peaks: t.peaks.map(Number) });
+      await put(c);
+    }
   }
   for (const t of list.clips) {
     if (t.id in gh.gone || clips.some(c => c.id === t.id)) continue;
-    const data = await api(cfg, "/contents/" + t.file.split("/").map(encodeURIComponent).join("/"), { raw: true });
+    const data = await download(t);
     stale();
     if (t.id in gh.gone || clips.some(c => c.id === t.id)) continue;
     const c = { id: String(t.id), name: String(t.name), at: +t.at, dur: +t.dur, len: +t.len || +t.dur, type: String(t.type), peaks: t.peaks.map(Number), data, v: 1, saved: 1 };
@@ -660,7 +731,7 @@ const runSync = async () => {
 const sync = async () => {
   if (!gh.repo || !loaded || rec || busy) return;
   if (syncing) { await syncing; return waiting() ? syncSoon() : undefined; }
-  const shown = () => clips.map(c => c.id + c.name).join();
+  const shown = () => clips.map(c => c.id + c.name + c.dur).join();
   const before = shown();
   syncing = runSync().then(() => { state = ""; }, e => {
     if (e.code === "changed") return;
