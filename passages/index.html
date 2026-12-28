@@ -690,7 +690,7 @@ const runSync = async () => {
     if (c.saved !== (c.v || 1) || editing === c) continue;
     if (!t) { if (playing === c.id) stopPlay(); clips = clips.filter(x => x !== c); await remove(c.id); }
     else {
-      const cut = t.dur !== c.dur || (t.len || t.dur) !== soundOf(c); // the sound was replaced on GitHub
+      const cut = t.dur !== c.dur || (t.len || t.dur) !== soundOf(c) || (t.start || 0) !== (c.start || 0); // the sound was replaced on GitHub
       if (!cut && t.name === c.name) continue;
       const data = cut ? await download(t) : c.data;
       stale();
